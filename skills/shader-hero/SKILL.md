@@ -132,8 +132,9 @@ Rules that made the three scenes work:
   so it passes; keep it honest by masking the canvas away from running text anyway.
   On a page whose hero text fills the first screen (a hero at `100svh` with the content centred), give the hero the
   band's padding at the bottom as well, or the ocean and traffic bands climb behind the lead paragraph.
-- **A theme switch.** The harness reads `data-theme="dark" | "light"` on `<html>` before the system setting and
-  re-reads the tokens when either changes, so a page with its own light/dark toggle repaints the scene to match.
+- **A theme switch.** The harness reads `data-theme="dark" | "light"` on `<html>` before the system setting (any other
+  value, such as `auto` or `system`, follows the system) and re-reads the tokens when either changes, so a page with
+  its own light/dark toggle repaints the scene to match.
 - **Thin lines need the full gradient.** Without derivatives (WebGL 1, no extension), compute how far one screen pixel
   moves your line coordinate in *both* directions and measure distance in pixels: the traffic scene's side lanes run
   almost flat on screen, and an x-only footprint broke them into dotted lines with rings near the horizon. Fade lines

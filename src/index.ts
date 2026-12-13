@@ -145,6 +145,8 @@ const setPath = (obj: object, path: string, v: unknown, sc?: Scope): void => {
 };
 const coerce = (s: string): unknown =>
   s === 'true' ? true : s === 'false' ? false : s !== '' && !isNaN(Number(s)) ? Number(s) : s;
+/** `coerce`, but only when the result reads back as the same string: a radio's `"02134"` or `"1.0"` stays a string, so it still matches its own value. */
+const exact = (s: string): unknown => { const v = coerce(s); return String(v) === s ? v : s; };
 const pairs = (spec: string) => spec.trim().split(/\s+/).map(p => p.split(':')).filter(([a, b]) => a && b);
 
 /** Run a `--command` with `source` as the button/input it came from (`value`, `data-key`, `data-step`). */
@@ -175,7 +177,7 @@ function bindElement(el: HTMLElement, state: object, signal: AbortSignal, sc?: S
     const isCheck = input.type === 'checkbox';
     const isRadio = input.type === 'radio';                // a group shares one key; each radio keeps its own value
     const isNum = input.type === 'number' || input.type === 'range';
-    const read = () => (isCheck ? input.checked : isRadio ? coerce(input.value) : isNum && input.value !== '' ? input.valueAsNumber : input.value);
+    const read = () => (isCheck ? input.checked : isRadio ? exact(input.value) : isNum && input.value !== '' ? input.valueAsNumber : input.value);
     effect(() => {
       const v = getPath(state, d.model!, sc) ?? '';
       if (isCheck) input.checked = !!v;

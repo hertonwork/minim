@@ -105,6 +105,8 @@ await page.evaluate(() => { app.size = 's'; }); await page.waitForTimeout(20);
 check('state checks the matching radio', await page.evaluate(() => document.querySelector('[name="size"][value="s"]').checked && !document.querySelector('[name="size"][value="l"]').checked));
 await page.check('[name="crew"][value="1"]'); await page.waitForTimeout(20);
 check('radio values are coerced like --set', await page.evaluate(() => app.crew === 1));
+await page.check('[name="zip"][value="02134"]'); await page.waitForTimeout(20);
+check('a radio value that would change as a number stays a string and stays checked', await page.evaluate(() => app.zip === '02134' && document.querySelector('[name="zip"][value="02134"]').checked));
 check('no page errors under strict CSP (no unsafe-eval)', errors.length === 0);
 if (errors.length) results.push('errors: ' + errors.join(' | '));
 

@@ -34,9 +34,10 @@ const init = () => {
 
   // tokens → uniforms: scene.theme gets a reader for CSS custom properties as [r, g, b] in 0–1, and whether it is dark
   const rgb = (s) => { const m = (s || '').trim().match(/^#([0-9a-f]{3,6})$/i); if (!m) return [0, 0, 0]; const x = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1]; return [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255); };
-  // dark follows the page's own switch first (data-theme="dark" | "light" on <html>), then the system setting
+  // dark follows the page's own switch first (data-theme="dark" | "light" on <html>); any other value ("auto",
+  // "system") or none follows the system setting
   const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
-  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches);
+  const isDark = () => { const t = root.dataset.theme; return t === 'dark' || (t !== 'light' && dark.matches); };
   const theme = () => { const cs = getComputedStyle(root); scene.theme((name) => rgb(cs.getPropertyValue(name)), isDark(), (n, v) => (v.length === 3 ? gl.uniform3fv(u(n), v) : gl.uniform1f(u(n), v))); };
   theme();
 

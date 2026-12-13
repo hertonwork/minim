@@ -16,7 +16,8 @@ uses either one.
 
 The visitor picks a case and a panel shows it: a sample request, a package, an open time. Use radios. They give
 arrow keys, a checked state for screen readers, and no script needed for the choice itself. `data-model` on a radio
-group stores the chosen `value`, coerced like `--set` (module build).
+group stores the chosen `value`, coerced like `--set` when it reads back the same (module build). The inputs use
+sscss's `sr` (screen-reader only), so they stay focusable while the labels do the drawing.
 
 ```html
 <div data-bind="data-ex:ex" data-ex="1">
@@ -31,7 +32,6 @@ group stores the chosen `value`, coerced like `--set` (module build).
 ```
 
 ```css
-.sr { position: absolute; opacity: 0; width: 1px; height: 1px; }              /* the input stays focusable */
 .pick { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--sf2); cursor: pointer; }
 .pick:has(:checked) { background: var(--ink); color: var(--bg); }
 .pick:has(:focus-visible) { outline: 3px solid var(--acc); outline-offset: 2px; }
@@ -131,9 +131,10 @@ the spans, or screen readers run the words together.
 ## Hero entrance and the hover layer
 
 - **Entrance.** The hero's parts rise 22px on load with staggered delays. They stay fully opaque, so the first paint
-  is already the finished page:
+  already has every word in place and readable, only 22px low:
   `@keyframes enter { from { transform: translateY(22px) } } [data-enter] .en { animation: enter .8s cubic-bezier(.2,.7,.2,1) both }`,
-  with `.en2`–`.en5` adding 70ms each. Use `an-rise` for sections further down.
+  with `.en2`–`.en5` adding 70ms each, and
+  `@media (prefers-reduced-motion: reduce) { [data-enter] .en { animation: none } }`. Use `an-rise` for sections further down.
 - **Hover layer:**
   - a button steps up 1px on hover and scales to .97 on press (`an-fx` does this);
   - a linked card lifts 2px;
