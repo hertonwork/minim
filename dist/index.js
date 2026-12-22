@@ -169,6 +169,8 @@ const setPath = (obj, path, v, sc) => {
     (ks.reduce((o, k) => o[k], obj))[last] = v;
 };
 const coerce = (s) => s === 'true' ? true : s === 'false' ? false : s !== '' && !isNaN(Number(s)) ? Number(s) : s;
+/** `coerce`, but only when the result reads back as the same string: a radio's `"02134"` or `"1.0"` stays a string, so it still matches its own value. */
+const exact = (s) => { const v = coerce(s); return String(v) === s ? v : s; };
 const pairs = (spec) => spec.trim().split(/\s+/).map(p => p.split(':')).filter(([a, b]) => a && b);
 /** Run a `--command` with `source` as the button/input it came from (`value`, `data-key`, `data-step`). */
 function runCommand(state, command, source, sc) {
@@ -207,16 +209,20 @@ function bindElement(el, state, signal, sc) {
     if (d.model != null) { // two-way, type-aware
         const input = el;
         const isCheck = input.type === 'checkbox';
+        const isRadio = input.type === 'radio'; // a group shares one key; each radio keeps its own value
         const isNum = input.type === 'number' || input.type === 'range';
-        const read = () => (isCheck ? input.checked : isNum && input.value !== '' ? input.valueAsNumber : input.value);
+        const read = () => (isCheck ? input.checked : isRadio ? exact(input.value) : isNum && input.value !== '' ? input.valueAsNumber : input.value);
         effect(() => {
             const v = getPath(state, d.model, sc) ?? '';
             if (isCheck)
                 input.checked = !!v;
+            else if (isRadio)
+                input.checked = String(v) === input.value;
             else if (input.value !== String(v))
                 input.value = String(v);
         }, { signal });
-        input.addEventListener('input', () => setPath(state, d.model, read(), sc), { signal });
+        input.addEventListener('input', () => { if (!isRadio || input.checked)
+            setPath(state, d.model, read(), sc); }, { signal });
     }
     if (d.watch != null)
         effect(() => { el.textContent = String(getPath(state, d.watch, sc) ?? ''); }, { signal });
