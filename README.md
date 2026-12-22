@@ -16,7 +16,7 @@
   <img alt="lite 1.2 KB gzipped" src="https://img.shields.io/badge/lite-1.2_KB_gzip-3fb950">
   <img alt="no dependencies" src="https://img.shields.io/badge/dependencies-0-3fb950">
   <a href="https://github.com/hertonwork/minim/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/hertonwork/minim/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="MPL-2.0" src="https://img.shields.io/badge/license-MPL--2.0-blue">
+  <img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
 <p align="center">
@@ -224,4 +224,4 @@ The demo at [minim.herton.work](https://minim.herton.work) is built from `docs/i
 
 ## License
 
-[MPL-2.0](https://opensource.org/licenses/MPL-2.0)
+[MIT](LICENSE)
