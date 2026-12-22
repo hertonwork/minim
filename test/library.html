@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>minim library fixture</title>
+<style>.an-spin{animation:ss-spin 1.4s infinite}@keyframes ss-spin{to{transform:rotateY(1turn)}}</style>
+<!-- One of everything the library does. test/dom.test.mjs drives it; the site (index.html) is tested on its own. -->
+<script type="application/json" data-state="app" data-root="root">
+{ "name": "", "showName": false, "text": "fruit salad", "number": 22, "smallest": 11, "largest": 23, "count": 0,
+  "user": { "city": "Punta Gorda" }, "todos": [{ "text": "ship v3", "done": true }, { "text": "write docs", "done": false }],
+  "level": 40, "spin": false }
+</script>
+</head>
+<body>
+<main id="root">
+  <label>Name <input data-model="name"></label>
+  <label>Text <input data-model="text"></label>
+  <label>City <input data-model="user.city"></label>
+  <label>Number <input type="number" data-model="number" data-bind="min:smallest max:largest"></label>
+  <label>Min <input type="number" data-model="smallest" data-bind="max:largest"></label>
+  <label>Max <input type="number" data-model="largest" data-bind="min:smallest"></label>
+  <p data-show="showName" hidden>Hello, <span data-watch="name"></span>.</p>
+  <p><span data-watch="text"></span>, <span data-watch="user.city"></span>, <span data-watch="count"></span>, <span data-watch="todos.length"></span> todos, level <span data-watch="level"></span></p>
+
+  <button type="button" commandfor="root" command="--inc" value="count">count +1</button>
+  <button type="button" commandfor="root" command="--inc" value="count" data-step="-1">count −1</button>
+  <button type="button" commandfor="root" command="--toggle" value="showName">toggle greeting</button>
+  <button type="button" commandfor="root" command="--set" data-key="text" value="tiramisu">text = tiramisu</button>
+  <button type="button" commandfor="root" command="--push" data-key="todos" data-as="text" value="call mom">add a todo</button>
+
+  <input data-command="keydown.Enter:--push" data-key="todos" data-as="text" aria-label="New todo">
+  <ul class="todos">
+    <template data-each="todos">
+      <li><input type="checkbox" data-model="$.done" aria-label="Done"><span data-watch="$.text" data-class="done:$.done"></span><button type="button" commandfor="root" command="--remove" data-key="todos" value="$i">×</button></li>
+    </template>
+  </ul>
+
+  <label>Level <input type="range" min="0" max="100" data-model="level"></label>
+  <div class="meter" data-bind="--pct:level"></div>
+  <button type="button" commandfor="root" command="--toggle" value="spin">spin</button>
+  <p><span class="mark" data-class="an-spin:spin">minim</span></p>
+
+  <button type="button" commandfor="profile" command="show-modal">Edit profile</button>
+  <dialog id="profile"><label>Name <input data-model="name"></label><button type="button" commandfor="profile" command="close">Done</button></dialog>
+
+  <button type="button" id="inject">Inject a fragment</button> <button type="button" id="remove">Remove it</button>
+  <div id="late"></div>
+</main>
+<script src="/dist/minim.min.js"></script>
+<script>
+  document.getElementById('inject').onclick = () => document.getElementById('late').insertAdjacentHTML('beforeend', '<p data-todo>name = <em data-watch="name"></em></p>');
+  document.getElementById('remove').onclick = () => document.querySelector('[data-todo]')?.remove();
+</script>
+</body>
+</html>

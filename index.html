@@ -1,388 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1a7a37">
-  <title>minim — reactive HTML in 1.2 KB</title>
-  <meta name="description" content="minim binds the HTML your server already rendered to a JSON state tag. 1.2 KB, no build step, no dependencies, nothing eval'd, zero JavaScript on the page. This page is the demo.">
-  <link rel="canonical" href="https://minim.herton.work/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a7a37'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-weight='700' font-size='38' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#a6dac8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#12403a" media="(prefers-color-scheme:dark)">
+<title>minim: reactive HTML in 1.2 KB</title>
+<meta name="description" content="minim makes the HTML you already have react. Put the state in a JSON tag, name it in your attributes, and the page keeps up. 1.2 KB, no build step, nothing eval'd.">
+<link rel="canonical" href="https://minim.herton.work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="minim: pull up a chair">
+<meta property="og:description" content="Reactive HTML in 1.2 KB. No build step, and no JavaScript for you to write.">
+<meta property="og:url" content="https://minim.herton.work/">
+<meta property="og:image" content="https://minim.herton.work/docs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"minim","description":"A tiny reactive library for the HTML you already have.","codeRepository":"https://github.com/hertonwork/minim","url":"https://minim.herton.work/","programmingLanguage":"JavaScript","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Herton Fontineli","url":"https://herton.work/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a6dac8'/%3E%3Cpath fill='%238a4f24' d='M17 7h6v50h-6zM41 7h6v50h-6zM22 11h20v7H22zM22 22h20v7H22z'/%3E%3Cpath fill='%23b5301b' d='M15 34h34l3 8H12z'/%3E%3C/svg%3E">
+<!-- One file, nothing else to fetch. The short classes are sscss and the ro- ones are rotor: the build writes only the rules
+     this page uses. The first block of plain CSS is what the pages of minim, sscss, rotor and solos share (docs/house.mjs),
+     the second is this page's own. minim itself is at the end of the body. -->
+<style data-sscss>/*! sscss herton.work */*,::before,::after{box-sizing:border-box;border:0 solid}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink)}img,svg{max-width:100%;height:auto}:root{--ink:#0b0f14;--mut:#4b5563;--bg:#fff;--sf:#f2f4f7;--sf2:#dfe3e9;--acc:#1a7a37;--acci:#fff;--r:8px}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--mut:#9ca3af;--bg:#0d1117;--sf:#161b22;--sf2:#2a313b;--acc:#3fb950;--acci:#0d1117}}.ac{align-items:center}.an-fx{transition:background .15s,transform .12s,color .15s}.an-fx:active{transform:scale(.97)}.bal{text-wrap:balance}.bs{background:var(--sf)}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.cm{color:var(--mut)}.cp{cursor:pointer}.ctr{text-align:center}.f{display:flex}.fw{flex-wrap:wrap}.g2{gap:0.5rem}.g3{gap:0.75rem}.g5{gap:1.5rem}.g6{gap:2rem}.g7{gap:3rem}.g8{gap:4rem}.gr{display:grid}.gr>*{min-width:0}.hd{display:none}.jb{justify-content:space-between}.mb4{margin-bottom:1rem}.mt2{margin-top:0.5rem}.mt4{margin-top:1rem}.mt5{margin-top:1.5rem}.mt6{margin-top:2rem}.mx{margin-inline:auto}.nu{text-decoration:none}.nw{white-space:nowrap}.oh{overflow:hidden}.pb5{padding-bottom:1.5rem}.pb6{padding-bottom:2rem}.pb7{padding-bottom:3rem}.pt7{padding-top:3rem}.pt9{padding-top:6rem}.px5{padding-inline:1.5rem}.r{border-radius:var(--r)}.sb{font-weight:600}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sy4>*+*{margin-top:1rem}.sy5>*+*{margin-top:1.5rem}.tn{font-variant-numeric:tabular-nums}@media(min-width:768px){.m-ib{display:inline-block}}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}[hidden]{display:none!important}</style>
+<style>
+:root{--ink:#0c2b2e;--mut:#3f5a5c;--bg:#fff;--sf:#e8f0ee;--sf2:#cddcd9;--acc:#0f5a5e;--acci:#fff;--rail:#0f5a5e;--rail2:#0a4447;--iron:#12383b;--straw:#fff0bd;--rays:#b5301b;--rays2:#fff0bd;--face:#ffd95e;--turn:0deg;--grow:1;--open:1;--field:#0f5a5e;--key:#0c2b2e;--wall:#a6dac8;--wall2:#7fbfa9;--out:#8fcab5;--r:10px;--wood:#8a4f24;--wood2:#623515;--red:#b5301b;--red2:#8b2110;--straw2:#ecd28a;--straw3:#a67c25;--brass:#f2b430}
+@media(prefers-color-scheme:dark){:root{--ink:#fbf0d0;--mut:#b7c9c3;--bg:#0a2023;--sf:#123639;--sf2:#1f4d50;--acc:#f2b430;--acci:#0c2b2e;--rail:#f2b430;--rail2:#b98112;--iron:#3d7276;--straw:#f3dc97;--rays:#8a5a1a;--rays2:#5d431b;--face:#bd8a35;--turn:-67.5deg;--grow:.8;--open:0;--field:#0f5a5e;--key:#fbf0d0;--wall:#12403a;--wall2:#0b2c28;--out:#1d554d}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:.94;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(3.3rem,9.4vw,8.4rem)}h2{font-size:clamp(2.3rem,5vw,4.4rem)}
+h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+p{max-width:62ch}ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-underline-offset:.18em}
+button{font:inherit;color:inherit;cursor:pointer;background:none}
+pre{margin:0}code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(1240px,100% - 2*clamp(18px,4vw,40px))}
+.sec{padding-block:clamp(72px,10vw,150px)}
+.wall{background:var(--wall);color:var(--key)}.field{background:var(--field);color:#fff}
+.lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5}
+.small{font-size:.94rem;line-height:1.45}
+.brand{font-weight:800;font-size:1.6rem;letter-spacing:-.05em;line-height:1}
+.cmd{display:inline-flex;gap:.9rem;align-items:center;font-size:.95rem;background:var(--key);color:var(--wall);min-height:52px;text-align:left}.cmd svg{display:block;flex:none}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;background:var(--ink);color:var(--bg);font-size:.95rem;font-weight:600}
+/* far down the page: the browser lays it out when someone gets near */
+footer{overflow:clip;content-visibility:auto;contain-intrinsic-block-size:auto 1110px}
+/* the rail at the top, and at the bottom with everything back on it */
+.hall{position:relative;padding-bottom:6px;margin-bottom:-1px}
+.hall::before,.shelf::before{content:"";position:absolute;inset:0 0 auto;height:22px;background:linear-gradient(var(--rail) 80%,var(--rail2) 0);box-shadow:0 5px 0 var(--wall2)}
+.mark{padding-top:46px;font-weight:500;align-items:flex-start}.mark>:not(.brand){font-size:1rem;line-height:1.6rem}
+.pegs{gap:clamp(2px,1.6vw,20px)}
+.pegs a{position:relative;display:block;width:clamp(50px,5.4vw,64px);padding-top:9px;text-align:center;font-size:.86rem;font-weight:600;line-height:1.3}
+.pegs a::before,.shelf a::before{content:"";position:absolute;left:50%;top:3px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff6 0 18%,#0000 20%),var(--red);box-shadow:2px 3px 0 var(--rail2);z-index:1}
+.pegs svg{display:block;width:46px;height:69px;margin:0 auto 6px;overflow:visible}
+.cast{fill:var(--wall2)}.out{fill:var(--out)}
+.pegs [aria-current] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.shelf{position:relative}.shelf a{position:relative;display:block;padding-top:11px;text-align:center}.shelf ul{gap:clamp(6px,2vw,28px)}
+.shelf a::before{top:0;width:22px;height:22px;margin-left:-11px}
+.shelf svg{display:block;width:min(100%,150px);margin:0 auto 1.1rem;overflow:visible}.shelf b{display:block;font-size:1.15rem;letter-spacing:-.02em}.shelf .small{display:block}
+.fine{max-width:none}
+.back{display:block}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.back{animation:hang-up linear both;animation-timeline:view();animation-range:entry 0% cover 34%}}}@keyframes hang-up{from{transform:translateY(80%) rotate(-16deg);opacity:0}60%{opacity:1}}
+.rays{transform-origin:100px 152px;transform:rotate(var(--turn)) scale(var(--grow))}.eyes{transform-origin:100px 147px;transform:scaleY(var(--open))}.shut{opacity:calc(1 - var(--open))}
+.pend{transform-origin:100px 124px;animation:pend 1.6s ease-in-out infinite alternate}@keyframes pend{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+/* five letters that read the same from both ends, so they climb from both ends */
+.giant{font-weight:800;letter-spacing:-.05em;line-height:1;padding:.02em 0 .1em;white-space:nowrap;max-width:none;text-align:center}
+.giant[data-word=minim]{font-size:32vw}.giant[data-word=sscss]{font-size:36vw}.giant[data-word=rotor]{font-size:39vw}.giant[data-word=solos]{font-size:37vw}
+.giant.ro-letters>:nth-child(5){--i:0}.giant.ro-letters>:nth-child(2),.giant.ro-letters>:nth-child(4){--i:2}.giant.ro-letters>:nth-child(3){--i:4}
+@media(min-width:1024px){.head{grid-template-columns:minmax(0,8fr) minmax(0,5fr);align-items:end}}
+@media(max-width:560px){footer{contain-intrinsic-block-size:auto 690px}.mark{flex-direction:column;gap:.2rem}.mark>:not(.brand){font-size:.94rem}.pegs{margin-right:-6px}.pegs a{width:52px;font-size:.8rem}.pegs svg{width:40px;height:60px}.shelf .small{display:none}.shelf b{font-size:1rem}.cmd.r{font-size:min(.95rem,3.3vw);padding-inline:.9rem;gap:.7rem}}
+</style>
+<style>
+h1{font-size:clamp(4.4rem,12.4vw,11.6rem);line-height:.86}
+/* paper stays white at night, and so do the controls on it */
+.paper,.place,.menu,.bill,.napkin{color-scheme:light}
+/* the table */
+.room{--dim:color-mix(in srgb,#07181c calc((100 - var(--lights,100))*.8%),#0000);background:linear-gradient(#0000,var(--dim) 46%),var(--wall)}
+.chairs{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,1.5vw,22px);padding-top:clamp(10px,3vw,40px);min-height:clamp(150px,24vw,246px)}
+.seat{position:relative;z-index:1;flex:0 1 150px;min-width:0;container-type:inline-size}
+.seat svg{display:block;width:100%;overflow:hidden;filter:brightness(calc(.34 + var(--lights,100)*.0066))}
+.hat{scale:0;transform-box:fill-box;transform-origin:50% 100%;transition:scale .4s cubic-bezier(.3,1.7,.5,1)}.here .hat{scale:1}
+.place{display:flex;align-items:center;justify-content:space-between;width:min(100%,136px);height:44px;margin:12px auto 0;padding-left:.6rem;background:#fff;color:#0c2b2e;border-radius:3px;box-shadow:0 5px 0 #0c2b2e40;font-weight:600;font-size:.95rem}
+.place label{display:flex;gap:.45rem;align-items:center;min-width:0;height:44px;cursor:pointer}.place span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place input{flex:none;width:18px;height:18px;margin:0;accent-color:#b5301b}
+.place button{flex:none;width:30px;height:44px;font-size:1.15rem;line-height:1}
+/* a full table on a phone: the name gets a line of its own */
+@container(max-width:104px){.place{flex-direction:column;height:62px;padding:2px 0 0;font-size:.8rem}.place label{height:32px;gap:.25rem;padding:0 .3rem;max-width:100%}.place input{width:15px;height:15px}.place button{width:100%;height:28px}}
+@container(max-width:74px){.place{height:72px;font-size:.74rem}.place label{flex-direction:column-reverse;justify-content:center;height:42px;gap:.15rem;padding:0 .1rem}}
+.candle{flex:0 0 clamp(16px,3vw,34px);align-self:flex-end;margin-bottom:56px;position:relative}
+.candle svg{display:block;width:100%;overflow:visible}
+.candle::before{content:"";position:absolute;left:50%;top:-110px;width:340px;height:340px;margin-left:-170px;background:radial-gradient(closest-side,#ffc84fd9,#ff9d3b3d 58%,#0000);opacity:0;transition:opacity .5s;pointer-events:none}
+.flame{opacity:0;transition:opacity .3s}.lit .flame{opacity:1}.lit .unlit{display:none}.lit .candle::before{opacity:calc(.25 + (100 - var(--lights,100))*.0075)}
+.cloth{--c:color-mix(in srgb,var(--cloth,#b5301b) 52%,#0000);margin-top:-56px;padding:98px 0 84px;border-top:7px solid #fff;color:#0c2b2e;
+background:linear-gradient(var(--dim),var(--dim)),linear-gradient(90deg,var(--c) 50%,#0000 0) 50% 0/64px 64px,linear-gradient(var(--c) 50%,#0000 0) 50% 0/64px 64px,#fff;
+mask:radial-gradient(33px at 50% 0,#000 97%,#0000) 50% 100%/64px 32px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 31px) no-repeat}
+.paper{background:#fff;color:#0c2b2e;border-radius:4px;box-shadow:9px 10px 0 #0c2b2e33;padding:clamp(18px,2vw,28px)}
+.paper h2{font-size:clamp(1.5rem,2vw,1.8rem);letter-spacing:-.03em;line-height:1.05}
+.paper code{font-size:.8rem;color:#3f5a5c;overflow-wrap:anywhere}
+.ask{display:grid;gap:.35rem;padding:.8rem 0;border-top:1px solid #cddcd9}.ask b{font-weight:600}
+.text{width:100%;min-width:0;height:44px;padding:0 .8rem;font:inherit;color:#0c2b2e;background:#fff;border:2px solid #0c2b2e;border-radius:8px}
+.pick{display:flex;gap:.6rem}.pick label{position:relative;width:44px;height:44px;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:inset 0 0 0 5px #fff,0 0 0 2px #cddcd9}.pick label:has(:checked){box-shadow:inset 0 0 0 5px #fff,0 0 0 3px #0c2b2e}.pick label:has(:focus-visible){outline:3px solid #0c2b2e;outline-offset:5px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.slide{width:100%;height:32px;margin:0;accent-color:#b5301b}
+.press{min-height:44px;padding:0 1rem;font-weight:600;background:#0c2b2e;color:#fff;border-radius:8px}
+.recipe{font-size:clamp(.74rem,.92vw,.86rem);line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}.recipe span{display:block;padding:0 .35rem;margin:0 -.35rem;border-radius:4px;transition:background .2s}.recipe .gap{height:.8em}
+.recipe b{font-weight:700;color:#8b2110}
+.room:has(.k-add:is(:hover,:focus-within)) .c-add,.room:has(.k-cloth:is(:hover,:focus-within)) .c-cloth,.room:has(.k-lights:is(:hover,:focus-within)) .c-lights,.room:has(.k-candles:is(:hover,:focus-within)) .c-candles,.room:has(.place:is(:hover,:focus-within)) .c-seat{background:#ffe28a}
+@media(min-width:1024px){.spread{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+/* adding a chair: everyone moves up, and the new one comes from behind the table */
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-image-pair(*){overflow:clip}
+::view-transition-new(*):only-child{animation:sit .5s cubic-bezier(.3,1.25,.5,1) both}::view-transition-old(*):only-child{animation:sit .3s ease-in reverse both}@keyframes sit{from{transform:translateY(100%)}}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* the menu */
+.menu{content-visibility:auto;contain-intrinsic-block-size:auto 970px;max-width:1060px;margin-inline:auto;background:#fff6dc;color:#2a1a10;border-radius:4px;box-shadow:12px 14px 0 var(--sf2);padding:14px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,"URW Palladio L",P052,Georgia,serif}
+.menu>div{border:3px double #b5301b;padding:clamp(22px,4.4vw,56px)}
+.menu h2{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:-.03em;font-weight:700;text-align:center;color:#8b2110}
+.menu h3{font-size:1.5rem;font-weight:700;color:#8b2110;font-style:italic;letter-spacing:0;text-align:center;margin:2.4rem 0 .6rem}
+.dish{padding:.95rem 0}.dish>div{display:flex;align-items:center;gap:.7rem;min-height:44px}.dish>div::before{content:"";order:1;flex:1;min-width:14px;border-bottom:2px dotted #b98112;transform:translateY(.35em)}
+.dish>div>:last-child{order:2}.dish code{font-size:1.02rem;font-weight:700;white-space:nowrap}.dish p{font-size:1.08rem;line-height:1.4}
+.menu .text{width:min(46vw,190px);background:#fffdf5;border-color:#2a1a10}.hot b{color:#b5301b;text-decoration:underline wavy;text-underline-offset:.2em}.menu .press{background:#8b2110}
+.menu .tiny{width:44px;padding:0;font-size:1.3rem;line-height:1}
+.plate{display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(#b98112 0 calc(var(--s,3)*8%),#fff calc(var(--s,3)*8% + 1px) 62%,#e8dcc0 63% 100%);box-shadow:2px 3px 0 #0002}
+.nohost:has(+:not([hidden])){display:none}
+.sides span::after{content:", "}.sides span:last-of-type::after{content:""}
+@media(max-width:767px){.menu{contain-intrinsic-block-size:auto 1500px}}
+@media(min-width:768px){.menu .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 3.6rem}.menu h3{text-align:left}}
+/* the napkin */
+.napkin{position:relative;background:#fff;color:#0c2b2e;padding:clamp(24px,3.4vw,46px);rotate:-1.6deg;box-shadow:12px 14px 0 var(--wall2);outline:2px dashed #b5301b;outline-offset:-14px}
+.napkin pre{font-size:clamp(.62rem,.8vw,.74rem);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+/* the server */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:16px;background:#0a4447;--ro-pill:#fff;width:fit-content}
+.tabs label{padding:.6rem 1.1rem;min-height:44px;font-weight:600;cursor:pointer;transition:color .3s}.tabs label:has(:checked){color:#0c2b2e}.tabs label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}.tabs input{position:absolute;opacity:0;pointer-events:none}
+.kitchen pre{display:none;font-size:clamp(.78rem,1vw,.92rem);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#fbf0d0}
+.kitchen[data-from=php] .php,.kitchen[data-from=laravel] .laravel,.kitchen[data-from=rails] .rails,.kitchen[data-from=node] .node{display:block}
+.kitchen{background:#0a2023;border-radius:16px;padding:clamp(18px,2.6vw,36px);min-height:14rem}.kitchen b{color:#f2b430;font-weight:600}
+#late:empty{display:grid;place-items:center;min-height:120px;border:2px dashed #ffffff59;border-radius:10px}#late:empty::before{content:"Nobody at the door yet."}
+.late{background:#fff;color:#0c2b2e;border-radius:4px;padding:.9rem 1.1rem;font-weight:600;box-shadow:6px 7px 0 #0a4447;width:fit-content}
+/* the bill */
+.bill{background:#fff;color:#0c2b2e;width:min(100%,440px);margin-inline:auto;padding:34px clamp(18px,3vw,34px) 44px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;
+mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}.receipt{rotate:1.2deg;filter:drop-shadow(10px 12px 0 var(--sf2))}
+.bill h3{font-size:1.5rem;font-family:inherit;text-align:center}.bill li{padding:.7rem 0;border-top:2px dashed #b7c9c3}.bill .bar{display:block;height:12px;margin-top:.45rem;background:#0f5a5e}.bill .ours{font-weight:700}.bill .ours .bar{background:#b5301b}
+.agent{background:var(--field);color:#fff;border-radius:18px;padding:clamp(20px,3vw,40px);box-shadow:14px 16px 0 var(--sf2)}.agent pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.84rem,1.1vw,.98rem);line-height:1.65}.agent .get{background:#f2b430;color:#0c2b2e}
+@media(min-width:1024px){.half{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}.half.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+</style>
 
-  <!-- Everything this page needs is in this file. The layout, color and motion classes are sscss (hertonwork/sscss):
-       the build generates exactly the rules this page uses into <style data-sscss> below. The <style> here is only
-       what the vocabulary doesn't cover. minim is inlined at the end of <body>. No requests for JS or CSS. -->
-  <style>
-    html { scroll-behavior: smooth; }
-    body { font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-underline-offset: .15em; }
-    h1, h2 { margin: 0; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
-    h1 { font-size: clamp(2.6rem, 6.6vw, 5.4rem); letter-spacing: -0.035em; line-height: .95; }
-    h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
-    p { margin: 0; max-width: 62ch; }
-    p + p { margin-top: 1em; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--sf); padding: .1em .35em; border-radius: 5px; }
-    pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.55; }
-    pre code { background: none; padding: 0; font-size: inherit; }
-    kbd { font: inherit; font-weight: 700; }
-    section { padding-block: clamp(56px, 9vw, 140px); }
-    .wrap { width: min(1120px, 100% - 2 * clamp(20px, 4vw, 32px)); }
-    @media (min-width: 768px) { .gr.wl { grid-template-columns: 7fr 5fr; } .gr.wr { grid-template-columns: 5fr 7fr; } }
-    /* the ocean: a WebGL canvas (skills/shader-hero, inlined) at the bottom of the hero; nothing shows until it is ready */
-    :root { --sea: #0b6e99; } @media (prefers-color-scheme: dark) { :root { --sea: #2b8fbf; } }
-    .hero { padding-bottom: clamp(200px, 24vw, 320px); }
-    .sea { position: absolute; inset: auto 0 0 0; width: 100%; height: min(52%, 420px); pointer-events: none; opacity: 0; transition: opacity 1.4s;
-           -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
-    .sea.on { opacity: 1; }
-    @media (max-width: 440px) { header nav { gap: .75rem; font-size: .95rem; } header nav .ba { padding-inline: .75rem; } }
-    /* a section that changes its whole field colour */
-    .field { background: #0b0f14; color: #fff; }
-    .field code { background: rgb(255 255 255 / .14); }
-    .field button { background: rgb(255 255 255 / .16); color: inherit; }
-    .field button:hover { background: rgb(255 255 255 / .26); }
-    @media (prefers-color-scheme: dark) { .field { background: #1a7a37; } }
-
-    /* controls */
-    button { font: inherit; font-weight: 600; cursor: pointer; line-height: 1.3; }
-    .btn:hover { background: color-mix(in srgb, var(--sf2), var(--ink) 10%); }
-    .ba:hover:is(button, a) { background: color-mix(in srgb, var(--acc), var(--ink) 12%); }
-    :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
-    label { display: block; font-weight: 600; margin-bottom: .9rem; }
-    label small { display: block; font-weight: 400; color: var(--mut); font-size: .9rem; }
-    input:not([type="checkbox"]):not([type="color"]):not([type="range"]) { display: block; width: 100%; margin-top: .3rem; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--sf2); border-radius: var(--r); padding: .55rem .75rem; transition: border-color .15s; }
-    input:not([type="checkbox"]):focus { border-color: var(--acc); outline: none; }
-    input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--acc); vertical-align: -.15rem; margin-right: .4rem; }
-    input[type="range"] { width: 100%; accent-color: var(--acc); margin-top: .5rem; }
-    input[type="color"] { width: 3.2rem; height: 2.2rem; border: 0; padding: 0; background: none; vertical-align: middle; margin-left: .5rem; cursor: pointer; }
-
-    /* interface fragments */
-    .json { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-    .json span { color: var(--acc); font-weight: 600; }
-    .kb { font-size: clamp(3rem, 5.5vw, 4.4rem); letter-spacing: -0.04em; line-height: 1; }
-    .bars li { display: grid; grid-template-columns: 5.6rem 1fr auto; gap: .6rem; align-items: center; padding: .22rem 0; }
-    .bar { height: .8rem; border-radius: 4px; width: calc(var(--w) * 1%); transform-origin: left; animation: grow .9s cubic-bezier(.2, .8, .2, 1) both; }
-    .bars li:nth-child(2) .bar { animation-delay: .08s; } .bars li:nth-child(3) .bar { animation-delay: .16s; } .bars li:nth-child(4) .bar { animation-delay: .24s; }
-    @keyframes grow { from { transform: scaleX(0); } }
-    .fields { display: grid; gap: 0 1rem; align-items: end; }
-    @media (min-width: 640px) { .fields { grid-template-columns: repeat(3, 1fr); } }
-    .big { font-size: clamp(4rem, 12vw, 9rem); letter-spacing: -0.04em; line-height: 1; }
-    .todos { margin-top: 1rem; }
-    .done { text-decoration: line-through; color: var(--mut); }
-    .meter { height: 1.4rem; }
-    .mark { font-size: clamp(3rem, 8vw, 5.5rem); letter-spacing: -0.04em; line-height: 1; }
-    dialog { border: 0; border-radius: calc(var(--r) * 1.5); background: var(--bg); color: var(--ink); padding: 1.6rem; width: min(26rem, 92vw); }
-    dialog::backdrop { background: rgb(0 0 0 / .5); }
-    .chart svg { width: 100%; height: auto; display: block; }
-    figure { margin: 0; }
-    footer p { max-width: none; }
-  </style>
-  <style data-sscss>/*! sscss herton.work */*,::before,::after{box-sizing:border-box;border:0 solid}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink)}img,svg{max-width:100%;height:auto}:root{--ink:#0b0f14;--mut:#4b5563;--bg:#fff;--sf:#f2f4f7;--sf2:#dfe3e9;--acc:#1a7a37;--acci:#fff;--r:8px}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--mut:#9ca3af;--bg:#0d1117;--sf:#161b22;--sf2:#2a313b;--acc:#3fb950;--acci:#0d1117}}.ac{align-items:center}.ae{align-items:end}.an-fx{transition:background .15s,transform .12s,color .15s}.an-fx:active{transform:scale(.97)}.an-grow{width:calc(var(--pct,0)*1%);transition:width .45s cubic-bezier(.2,.8,.2,1)}.an-in{transition:opacity .35s,translate .35s;@starting-style{opacity:0;translate:0 -8px}}@supports(animation-timeline:view()){.an-rise{animation:ss-rise linear both;animation-timeline:view();animation-range:entry 0% entry 22%}}.an-spin{animation:ss-spin 1.4s cubic-bezier(.65,0,.35,1) infinite}.an-tone{transition:color .3s,background .3s,border-color .3s}.an-vt{}.b{font-weight:700}.ba{background:var(--acc)}.bg{background:var(--bg)}.bk{display:block}.bs{background:var(--sf)}.bs2{background:var(--sf2)}.ca{color:var(--acc)}.ci{color:var(--ink)}.cm{color:var(--mut)}.cw{color:var(--acci)}.f{display:flex}.fw{flex-wrap:wrap}.g2{gap:0.5rem}.g3{gap:0.75rem}.g4{gap:1rem}.g6{gap:2rem}.g8{gap:4rem}.gr{display:grid}.gr>*{min-width:0}.hd{display:none}.hf{height:100%}.ib{display:inline-block}.m0{margin:0}.mb2{margin-bottom:0.5rem}.mb4{margin-bottom:1rem}.md{font-weight:500}.mt2{margin-top:0.5rem}.mt3{margin-top:0.75rem}.mt5{margin-top:1.5rem}.mt6{margin-top:2rem}.mt7{margin-top:3rem}.mt8{margin-top:4rem}.mx{margin-inline:auto}.my4{margin-block:1rem}.nu{text-decoration:none}.nw{white-space:nowrap}.oh{overflow:hidden}.p0{padding:0}.p4{padding:1rem}.p6{padding:2rem}.px3{padding-inline:0.75rem}.px4{padding-inline:1rem}.py1{padding-block:0.25rem}.py2{padding-block:0.5rem}.py3{padding-block:0.75rem}.py4{padding-block:1rem}.py8{padding-block:4rem}.r{border-radius:var(--r)}.r2{border-radius:calc(var(--r)*2)}.rel{position:relative}.rp{border-radius:999px}.rt{text-align:right}.sb{font-weight:600}.sh{box-shadow:0 24px 60px rgb(0 0 0/.3)}.sy4>*+*{margin-top:1rem}.t1{font-size:0.875rem;line-height:1.5}.t2{font-size:1rem;line-height:1.5}.t3{font-size:1.125rem;line-height:1.5}.t4{font-size:1.25rem;line-height:1.5}.tn{font-variant-numeric:tabular-nums}.tt{letter-spacing:-.025em}.x{flex:1}@media(min-width:768px){.m-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.m-ib{display:inline-block}}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@keyframes ss-rise{from{transform:translateY(24px)}}@keyframes ss-spin{to{transform:rotateY(1turn)}}::view-transition-group(*){animation-duration:.3s}[hidden]{display:none!important}</style>
-
-  <!-- 1. State is JSON in the page. From PHP: <?= json_encode($state, JSON_HEX_TAG|JSON_HEX_AMP) ?> -->
-  <script type="application/json" data-state="app" data-root="root">
-    { "name": "", "showName": false, "text": "fruit salad", "favorites": "🥥 🍓 🍍", "number": 22, "largest": 23, "smallest": 11, "count": 0,
-      "user": { "city": "Punta Gorda" }, "todos": [{ "text": "ship v3", "done": true }, { "text": "write docs", "done": false }],
-      "level": 40, "accent": "#1a7a37", "spin": false }
-  </script>
+<!-- The state of this page. From PHP: <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?> -->
+<script type="application/json" data-state="app" data-root="root">
+{ "guests": [{ "name": "Ana", "here": true }, { "name": "Bia", "here": false }, { "name": "Leo", "here": false }],
+  "cloth": "#b5301b", "lights": 100, "candles": false,
+  "host": "", "chili": false, "helping": 3, "glasses": 3, "sides": [{ "name": "rice" }, { "name": "beans" }, { "name": "greens" }], "from": "php" }
+</script>
+<style data-rotor>/*! rotor herton.work */:is(.ro-words,.ro-letters)>:nth-child(2){--i:1}:is(.ro-words,.ro-letters)>:nth-child(3){--i:2}:is(.ro-words,.ro-letters)>:nth-child(4){--i:3}:is(.ro-words,.ro-letters)>:nth-child(5){--i:4}:is(.ro-words,.ro-letters)>:nth-child(6){--i:5}:is(.ro-words,.ro-letters)>:nth-child(7){--i:6}:is(.ro-words,.ro-letters)>:nth-child(8){--i:7}:is(.ro-words,.ro-letters)>:nth-child(9){--i:8}:is(.ro-words,.ro-letters)>:nth-child(10){--i:9}:is(.ro-words,.ro-letters)>:nth-child(11){--i:10}:is(.ro-words,.ro-letters)>:nth-child(12){--i:11}@keyframes ro-rise{from{transform:translateY(.55em) rotate(5deg)}}.ro-words>*{display:inline-block;transform-origin:0 100%;animation:ro-rise .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*70ms) both}.ro-letters{overflow:clip}.ro-letters>*{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*45ms)}@media screen{.ro-w.ro-letters>*{transform:translateY(105%);transition:none}}.ro-show{transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}@media screen{.ro-w.ro-show{opacity:0;transform:translateY(min(28px,50%));transition:none}}.ro-tabs{position:relative;isolation:isolate;anchor-scope:--ro-tab}.ro-tabs>:is(:has(:checked),[aria-selected=true],[aria-pressed=true]){anchor-name:--ro-tab;background:var(--ro-pill,var(--bg));border-radius:var(--r)}@supports(anchor-name:--a){.ro-tabs>*{background:none!important}.ro-tabs::before{content:"";position:absolute;z-index:-1;position-anchor:--ro-tab;left:anchor(left);top:anchor(top);width:anchor-size(width);height:anchor-size(height);background:var(--ro-pill,var(--bg));border-radius:var(--r);transition:left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}}.ro-swap{display:inline-grid;overflow:clip}.ro-swap>*{grid-area:1/1;transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .25s}.ro-swap:not(.ro-on)>:last-child{opacity:0;visibility:hidden;transform:translateY(70%)}.ro-swap.ro-on>:first-child{opacity:0;visibility:hidden;transform:translateY(-70%)}.ro-swing{transform-origin:50% 0;animation:ro-swing 2.6s ease-out both}:is(:hover,:focus-visible)>.ro-swing,.ro-swing.ro-on{animation-name:ro-swing,ro-swing-again}@keyframes ro-swing{0%{transform:rotate(7deg)}20%{transform:rotate(-5deg)}40%{transform:rotate(3.2deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(.7deg)}to{transform:none}}@keyframes ro-swing-again{15%{transform:rotate(-5deg)}35%{transform:rotate(3.6deg)}55%{transform:rotate(-2.2deg)}78%{transform:rotate(1deg)}}.ro-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}.ro-line:is(:hover,:focus-visible,.ro-on){background-size:100% 2px}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}</style>
 </head>
 <body>
-
-<header class="wrap mx f ac g6 py4">
-  <strong class="t4 tt x">minim</strong>
-  <nav class="f ac g4 md nw" aria-label="Site">
-    <a href="https://github.com/hertonwork/minim" class="nu">GitHub</a>
-    <a href="https://www.npmjs.com/package/@labs_kai/minim" class="nu">npm</a>
-    <a href="https://sscss.herton.work/" class="nu hd m-ib">sscss</a>
-    <a href="https://solos.herton.work/" class="nu hd m-ib">solos</a>
-    <a class="r ba cw px4 py2 nu ib an-fx" href="https://github.com/hertonwork/minim/blob/main/lite/README.md">Get the snippet</a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair" viewBox="0 0 200 300"><g class="cast" transform="translate(20 9)"><path d="M52 24h92v176l18 6v100h-9V206H51v100h-9V200l10-10z"/></g><g fill="var(--wood2)"><path d="M62 184h7v84h-7zM131 184h7v84h-7z"/><path d="M62 214h76v5H62zM62 244h76v5H62z"/></g>
+<g fill="var(--wood)"><path d="M51 18h9v168h-9zM140 18h9v168h-9z"/><circle cx="55.5" cy="13" r="6.5"/><circle cx="144.5" cy="13" r="6.5"/><path d="M59 26q41-14 82 0v17q-41-13-82 0zM59 66q41-12 82 0v16q-41-11-82 0zM59 106q41-10 82 0v15q-41-9-82 0z"/></g>
+<path fill="var(--wood2)" d="M59 41q41-13 82 0v3q-41-13-82 0zM59 80q41-11 82 0v3q-41-11-82 0zM59 119q41-9 82 0v3q-41-9-82 0z"/>
+<path fill="#fff" d="M54 164h92l17 30H37z"/>
+<g fill="var(--cloth,var(--red))"><path d="M59 164h9l-2.0 30h-11z"/><path d="M77 164h9l-0.2 30h-11z"/><path d="M95 164h9l1.6 30h-11z"/><path d="M113 164h9l3.4 30h-11z"/><path d="M131 164h9l5.2 30h-11z"/></g>
+<g fill="var(--cloth,var(--red))" opacity=".75"><path d="M51.7 168h96.6l3.4 6H48.3zM45.5 180h109l4 7H41.5z"/></g>
+<g fill="var(--wood)"><path d="M36 190h10v104H36zM154 190h10v104h-10z"/><path d="M44 218h112v6H44zM44 252h112v6H44z"/></g>
+<path fill="#fff" opacity=".22" d="M51 18h3v146h-3zM140 18h3v146h-3zM36 194h3v100h-3zM154 194h3v100h-3z"/></symbol><symbol id="chair-out" viewBox="0 0 200 300"><path d="M52 24h92v176l18 6v100h-9V206H51v100h-9V200l10-10z"/></symbol><symbol id="broom" viewBox="0 0 200 300"><g class="cast" transform="translate(20 9)"><path d="M96 20h9v140l14 14 38 122H48l38-122 10-14z"/></g><path fill="none" stroke="var(--red)" stroke-width="3.5" d="M100 34q-13-20 0-32q13 12 0 32"/>
+<path fill="var(--wood)" d="M95 28q5-5 10 0v132H95z"/><path fill="#fff" opacity=".25" d="M95 28l3-2v134h-3z"/>
+<path fill="var(--straw)" d="M86 172q14-7 28 0q11 60 40 118H46q29-58 40-118z"/><path fill="var(--straw2)" d="M106 169l8 3q11 60 40 118h-28q-18-60-20-121z"/>
+<g fill="none" stroke="var(--straw3)" stroke-width="1.5"><path d="M90 174Q84 230 54 290"/><path d="M92.5 174Q88 230 65.5 290"/><path d="M95 174Q92 230 77 290"/><path d="M97.5 174Q96 230 88.5 290"/><path d="M100 174Q100 230 100 290"/><path d="M102.5 174Q104 230 111.5 290"/><path d="M105 174Q108 230 123 290"/><path d="M107.5 174Q112 230 134.5 290"/><path d="M110 174Q116 230 146 290"/></g>
+<g fill="none" stroke="var(--red)" stroke-width="3.5"><path d="M81 194q19-6 38 0M76 210q24-7 48 0M71 226q29-8 58 0"/></g>
+<path fill="var(--iron)" d="M88 154h24l3 19H85z"/><path fill="#fff" opacity=".2" d="M88 158h24v2H88zM87 164h26v2H87z"/></symbol><symbol id="broom-out" viewBox="0 0 200 300"><path d="M96 20h9v140l14 14 38 122H48l38-122 10-14z"/></symbol><symbol id="clock" viewBox="0 0 200 300"><g class="cast" transform="translate(20 19)"><path d="M56 18h90v92h-9v136h7v16H58v-16h7V110h-9z"/></g><path fill="var(--red2)" d="M88 0h24v22H88z"/><circle cx="100" cy="8" r="4" fill="var(--rail)"/>
+<path fill="var(--red)" d="M54 18h92v96H54zM64 114h72v136H64zM57 250h86v14H57z"/><path fill="var(--red2)" d="M138 18h8v96h-8zM129 114h7v136h-7zM54 108h92v6H54zM57 259h86v5H57z"/>
+<circle cx="100" cy="63" r="37" fill="#fff"/><circle cx="100" cy="63" r="37" fill="none" stroke="var(--iron)" stroke-width="3"/>
+<g stroke="#0c2b2e" stroke-width="2.5"><path d="M100 31v8" transform="rotate(0 100 63)"/><path d="M100 31v4" transform="rotate(30 100 63)"/><path d="M100 31v4" transform="rotate(60 100 63)"/><path d="M100 31v8" transform="rotate(90 100 63)"/><path d="M100 31v4" transform="rotate(120 100 63)"/><path d="M100 31v4" transform="rotate(150 100 63)"/><path d="M100 31v8" transform="rotate(180 100 63)"/><path d="M100 31v4" transform="rotate(210 100 63)"/><path d="M100 31v4" transform="rotate(240 100 63)"/><path d="M100 31v8" transform="rotate(270 100 63)"/><path d="M100 31v4" transform="rotate(300 100 63)"/><path d="M100 31v4" transform="rotate(330 100 63)"/></g>
+<path stroke="#0c2b2e" stroke-width="4" stroke-linecap="round" d="M100 63L84 52"/><path stroke="#0c2b2e" stroke-width="3" stroke-linecap="round" d="M100 63l17-20"/><circle cx="100" cy="63" r="4" fill="#0c2b2e"/>
+<path fill="var(--iron)" d="M76 124h48v114H76z"/>
+<g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 124v78"/><circle cx="100" cy="208" r="14" fill="var(--brass)"/><circle cx="96" cy="204" r="5" fill="#fff" opacity=".6"/></g>
+<path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v136h-4z"/></symbol><symbol id="clock-out" viewBox="0 0 200 300"><path d="M56 18h90v92h-9v136h7v16H58v-16h7V110h-9z"/></symbol><symbol id="sun" viewBox="0 0 200 300"><g class="cast" transform="translate(10 9)"><path d="M97 34h6v72h-6z"/><g class="rays"><path d="M88 104L100 56l12 48z" transform="rotate(0 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(45 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(90 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(135 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(180 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(225 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(270 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(315 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(22.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(67.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(112.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(157.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(202.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(247.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(292.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(337.5 100 152)"/></g><circle cx="100" cy="152" r="52"/></g><g class="rays"><g fill="var(--rays2)"><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(22.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(67.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(112.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(157.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(202.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(247.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(292.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(337.5 100 152)"/></g><g fill="var(--rays)"><path d="M88 104L100 56l12 48z" transform="rotate(0 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(45 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(90 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(135 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(180 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(225 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(270 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(315 100 152)"/></g></g>
+<circle cx="100" cy="21" r="15" fill="none" stroke="var(--iron)" stroke-width="5"/><path fill="var(--iron)" d="M97 34h6v72h-6z"/>
+<circle cx="100" cy="152" r="52" fill="var(--iron)"/><circle cx="100" cy="152" r="46" fill="var(--face)"/>
+<path fill="#fff" opacity=".4" d="M60 146a40 40 0 0 1 27-32l2 5a36 36 0 0 0-24 28z"/>
+<g fill="var(--red)" opacity=".55"><circle cx="73" cy="162" r="7"/><circle cx="127" cy="162" r="7"/></g>
+<g fill="none" stroke="#0c2b2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="shut" d="M76 146q7 7 14 0M110 146q7 7 14 0"/><path d="M75 134q8-6 16-1M109 133q8-5 16 1M100 144l-4 15h7M86 170q14 11 28 0"/></g>
+<g class="eyes" fill="#0c2b2e"><circle cx="83" cy="147" r="5"/><circle cx="117" cy="147" r="5"/></g></symbol><symbol id="sun-out" viewBox="0 0 200 300"><path d="M97 34h6v72h-6z"/><g class="rays"><path d="M88 104L100 56l12 48z" transform="rotate(0 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(45 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(90 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(135 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(180 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(225 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(270 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(315 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(22.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(67.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(112.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(157.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(202.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(247.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(292.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(337.5 100 152)"/></g><circle cx="100" cy="152" r="52"/></symbol></svg>
+<header class="hall wall">
+<div class="wrap mx f jb g5">
+<div class="f fw g5 mark"><a href="#top" class="brand nu">minim</a><a class="ro-line hd m-ib" href="#menu">Menu</a><a class="ro-line" href="https://github.com/hertonwork/minim">GitHub</a><a class="ro-line hd m-ib" href="https://www.npmjs.com/package/@labs_kai/minim">npm</a></div>
+<nav aria-label="The four projects"><ul class="f pegs"><li><a class="nu" href="#top" aria-current="page"><svg viewBox="0 0 200 300" class="out" aria-hidden="true"><use href="#chair-out"/></svg><span>minim</span></a></li><li><a class="nu" href="https://sscss.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#broom"/></svg><span>sscss</span></a></li><li><a class="nu" href="https://rotor.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#clock"/></svg><span>rotor</span></a></li><li><a class="nu" href="https://solos.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#sun"/></svg><span>solos</span></a></li></ul></nav>
+</div>
 </header>
-
 <main id="root">
 
-  <section class="rel oh hero">
-    <canvas class="sea" aria-hidden="true"></canvas>
-    <div class="wrap mx gr g8 m-c2 wl ac rel">
-      <div class="an-rise">
-        <h1>Reactive HTML in&nbsp;1.2&nbsp;KB.</h1>
-        <p class="t3 mt6">minim binds the HTML your server already rendered to a JSON state tag. No build step, no dependencies, nothing <code>eval</code>'d, not one line of JavaScript on the page — and it is the smallest library that does this.</p>
-        <p class="f fw g2 mt7"><a class="r ba cw px4 py3 nu sb ib an-fx" href="https://github.com/hertonwork/minim/blob/main/lite/README.md">Paste the 1.2 KB snippet</a> <a class="r bs2 ci px4 py3 nu sb ib an-fx btn" href="#bind">See it work</a></p>
-      </div>
-      <div class="r2 bs p6 an-rise" aria-label="Size comparison, minified and gzipped">
-        <p class="t4 b m0">Minified + gzipped</p>
-        <p class="f ae fw g4 mt3 mb4"><b class="kb ca">1.2 KB</b><span class="t1 cm">minim lite — every binding on this page</span></p>
-        <ol class="bars p0 m0 t1" style="list-style:none" aria-label="HTML-first libraries">
-          <li class="ca b"><span class="rt">minim lite</span><i class="bar ba" aria-hidden="true" style="--w: 6.3"></i><b class="tn">1,260 B</b></li>
-          <li class="cm md"><span class="rt">petite-vue</span><i class="bar bs2" aria-hidden="true" style="--w: 35.6"></i><b class="tn nw md">7,080 B · 5.6×</b></li>
-          <li class="cm md"><span class="rt">Alpine.js</span><i class="bar bs2" aria-hidden="true" style="--w: 100"></i><b class="tn nw md">19,911 B · 16×</b></li>
-        </ol>
-        <p class="t2 b mt5 mb2">Reactive core only</p>
-        <ol class="bars p0 m0 t1" style="list-style:none" aria-label="Reactive cores">
-          <li class="ca b"><span class="rt">minim</span><i class="bar ba" aria-hidden="true" style="--w: 42.3"></i><b class="tn">516 B</b></li>
-          <li class="cm md"><span class="rt">usignal</span><i class="bar bs2" aria-hidden="true" style="--w: 72.3"></i><b class="tn nw md">882 B · 1.7×</b></li>
-          <li class="cm md"><span class="rt">VanJS</span><i class="bar bs2" aria-hidden="true" style="--w: 94.5"></i><b class="tn nw md">1,153 B · 2.2×</b></li>
-          <li class="cm md"><span class="rt">hyperactiv</span><i class="bar bs2" aria-hidden="true" style="--w: 100"></i><b class="tn nw md">1,220 B · 2.4×</b></li>
-        </ol>
-      </div>
-    </div>
-  </section>
+<section class="wall" id="top">
+<div class="wrap mx gr g6 head pt7 pb6">
+<h1 class="ro-words"><span>Pull</span> <span>up</span> <span>a</span> <span>chair.</span></h1>
+<div class="sy5"><p class="lead">minim makes the HTML you already have react. Put the state in a JSON tag, name it in your attributes, and the page keeps up. It is 1.2 KB, it has no build step, and there is no JavaScript for you to write.</p>
+<button type="button" class="cmd r px5 an-fx" data-copy="npm i @labs_kai/minim"><span class="sr">Copy: </span><span>npm i @labs_kai/minim</span><span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg></span></button>
+<p><a href="#napkin" class="sb">Or paste it in. The whole library fits on a napkin.</a></p></div>
+</div>
 
-  <section class="bs">
-    <div class="wrap mx">
-      <div class="sy4 an-rise">
-        <h2>Size matters.</h2>
-        <p>Measured the same way for everyone: the latest npm source, terser, <code>gzip -9</code>. minim's reactive core is the smallest on the chart, and the paste-in build with every binding on this page is a fifth the size of petite-vue and a sixteenth of Alpine.</p>
-      </div>
-      <figure class="chart mt8 an-rise">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 362" role="img" aria-label="Size comparison: minim is the smallest in both groups">
-<rect width="880" height="362" fill="transparent"/>
-<text x="24" y="38" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="var(--ink)">Reactive core</text>
-<text x="856" y="38" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="var(--mut)" text-anchor="end">state + effects, min+gzip</text>
-<text x="188" y="73" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="end">minim core</text>
-<rect x="200" y="60" width="120" height="18" rx="4" fill="var(--acc)"/>
-<text x="328" y="73" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="var(--acc)">516 B</text>
-<text x="188" y="103" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="end">usignal</text>
-<rect x="200" y="90" width="206" height="18" rx="4" fill="var(--sf2)"/>
-<text x="414" y="103" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="var(--mut)">882 B  ·  1.7× minim</text>
-<text x="188" y="133" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="end">VanJS</text>
-<rect x="200" y="120" width="269" height="18" rx="4" fill="var(--sf2)"/>
-<text x="477" y="133" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="var(--mut)">1,153 B  ·  2.2× minim</text>
-<text x="188" y="163" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="end">hyperactiv</text>
-<rect x="200" y="150" width="285" height="18" rx="4" fill="var(--sf2)"/>
-<text x="493" y="163" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="var(--mut)">1,220 B  ·  2.4× minim</text>
-<text x="188" y="193" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="end">nanostores</text>
-<rect x="200" y="180" width="546" height="18" rx="4" fill="var(--sf2)"/>
-<text x="754" y="193" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="var(--mut)">2,339 B  ·  4.5× minim</text>
-<text x="24" y="244" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="var(--ink)">HTML-first, no JavaScript on the page</text>
-<text x="856" y="244" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="var(--mut)" text-anchor="end">bind data-* attributes, min+gzip</text>
-<text x="188" y="279" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="end">minim lite (everything)</text>
-<rect x="200" y="266" width="35" height="18" rx="4" fill="var(--acc)"/>
-<text x="243" y="279" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="var(--acc)">1,260 B</text>
-<text x="188" y="309" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="end">petite-vue</text>
-<rect x="200" y="296" width="194" height="18" rx="4" fill="var(--sf2)"/>
-<text x="402" y="309" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="var(--mut)">7,080 B  ·  5.6× minim</text>
-<text x="188" y="339" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="var(--ink)" text-anchor="end">Alpine.js</text>
-<rect x="200" y="326" width="546" height="18" rx="4" fill="var(--sf2)"/>
-<text x="754" y="339" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="var(--mut)">19,911 B  ·  16× minim</text>
-</svg>
-        <figcaption class="cm t1 mt3">Bytes, minified and gzipped. The full table with brotli numbers is in the <a href="https://github.com/hertonwork/minim#the-numbers">README</a>.</figcaption>
-      </figure>
-    </div>
-  </section>
+<div class="room" data-bind="--cloth:cloth --lights:lights" data-class="lit:candles">
+<ul class="chairs wrap mx" aria-label="Guests">
+<li class="candle" aria-hidden="true"><svg viewBox="0 0 34 120"><path fill="var(--wood)" d="M2 110h30v8H2z"/><path fill="var(--brass)" d="M9 100h16v10H9z"/><path fill="#fff" d="M11 36h12v66H11z"/><path fill="#0c2b2e" opacity=".12" d="M19 36h4v66h-4z"/><path stroke="#0c2b2e" stroke-width="2" d="M17 36v-7"/><g class="flame"><path fill="#f08a24" d="M17 2q12 15 6 24-3 6-6 6t-6-6q-6-9 6-24z"/><path fill="#ffe28a" d="M17 14q6 8 3 13-1 3-3 3t-3-3q-3-5 3-13z"/></g></svg></li>
+<template data-each="guests">
+<li class="seat" data-class="here:$.here">
+<svg viewBox="30 -26 140 186" aria-hidden="true"><use href="#chair" width="200" height="300"/><g transform="translate(143 9) rotate(13)"><g class="hat"><path fill="#e09b0a" d="M-15 2q-3-26 4-27 6-1 11 3 5-4 11-3 7 1 4 27z"/><path fill="var(--red)" d="M-15.600-6h31.200l-.4 7h-30.400z"/><path fill="#f2b430" d="M-28 1q28 9 56 0 2 8-28 8T-28 1z"/></g></g></svg>
+<div class="place"><label><input type="checkbox" data-model="$.here"><span data-watch="$.name"></span><span class="sr"> has arrived</span></label><button type="button" commandfor="root" command="--remove" data-key="guests" value="$i" aria-label="Take this chair away">×</button></div>
+</li>
+</template>
+<li class="candle" aria-hidden="true"><svg viewBox="0 0 34 120"><path fill="var(--wood)" d="M2 110h30v8H2z"/><path fill="var(--brass)" d="M9 100h16v10H9z"/><path fill="#fff" d="M11 36h12v66H11z"/><path fill="#0c2b2e" opacity=".12" d="M19 36h4v66h-4z"/><path stroke="#0c2b2e" stroke-width="2" d="M17 36v-7"/><g class="flame"><path fill="#f08a24" d="M17 2q12 15 6 24-3 6-6 6t-6-6q-6-9 6-24z"/><path fill="#ffe28a" d="M17 14q6 8 3 13-1 3-3 3t-3-3q-3-5 3-13z"/></g></svg></li>
+</ul>
+<div class="cloth"><div class="wrap mx gr g6 spread">
+<div class="paper">
+<h2>Table for <span data-watch="guests.length">3</span></h2>
+<p class="small mt2 mb4">Tick a name when they arrive, and their hat goes on the chair.</p>
+<div class="ask k-add"><label for="who"><b>Who else is coming?</b></label><div class="f g2"><input class="text" id="who" data-command="change:--push" data-key="guests" data-as="name" placeholder="A name, then Enter" autocomplete="off" maxlength="14"><button type="button" class="press">Add</button></div></div>
+<div class="ask k-cloth"><b id="cl">Tablecloth</b><div class="pick" role="radiogroup" aria-labelledby="cl"><label style="--c:#b5301b"><input type="radio" name="cloth" value="#b5301b" data-model="cloth" aria-label="Red" checked></label><label style="--c:#0f5a5e"><input type="radio" name="cloth" value="#0f5a5e" data-model="cloth" aria-label="Teal"></label><label style="--c:#e09b0a"><input type="radio" name="cloth" value="#e09b0a" data-model="cloth" aria-label="Mustard"></label><label style="--c:#0c2b2e"><input type="radio" name="cloth" value="#0c2b2e" data-model="cloth" aria-label="Ink"></label></div></div>
+<div class="ask k-lights"><label for="li"><b>Lights</b></label><input class="slide" id="li" type="range" min="0" max="100" value="100" data-model="lights"></div>
+<div class="ask k-candles"><button type="button" class="press an-fx" commandfor="root" command="--toggle" value="candles"><span data-show="candles" hidden>Blow the candles out</span><span class="unlit">Light the candles</span></button></div>
+</div>
+<div class="paper">
+<h2>The recipe</h2>
+<p class="small mt2 mb4">This is all of it. There is no script behind this table. Touch something on the left, or a chair, and its line lights up.</p>
+<pre class="recipe"><span>&lt;script type="application/json" <b>data-state</b>="app"&gt;</span><span>{ "guests": [{ "name": "Ana", "here": true }, …], "cloth": "<i data-watch="cloth" style="font-style:normal">#b5301b</i>", "lights": <i data-watch="lights" style="font-style:normal">100</i>, "candles": <i data-watch="candles" style="font-style:normal">false</i> }</span><span>&lt;/script&gt;</span><span class="gap"></span><span class="c-cloth c-lights">&lt;div class="room" <b>data-bind</b>="--cloth:cloth --lights:lights"</span><span class="c-candles">     <b>data-class</b>="lit:candles"&gt;</span><span class="c-seat">&lt;template <b>data-each</b>="guests"&gt;</span><span class="c-seat">  &lt;li <b>data-class</b>="here:$.here"&gt; …a chair…</span><span class="c-seat">    &lt;input type="checkbox" <b>data-model</b>="$.here"&gt;</span><span class="c-seat">    &lt;span <b>data-watch</b>="$.name"&gt;&lt;/span&gt;</span><span class="c-seat">    &lt;button <b>command</b>="--remove" data-key="guests" value="$i"&gt;×&lt;/button&gt;</span><span class="c-seat">&lt;/template&gt;</span><span class="gap"></span><span class="c-add">&lt;h2&gt;Table for &lt;span <b>data-watch</b>="guests.length"&gt;&lt;/span&gt;&lt;/h2&gt;</span><span class="c-add">&lt;input <b>data-command</b>="change:--push" data-key="guests" data-as="name"&gt;</span><span class="c-cloth">&lt;input type="radio" value="#0f5a5e" <b>data-model</b>="cloth"&gt;</span><span class="c-lights">&lt;input type="range" <b>data-model</b>="lights"&gt;</span><span class="c-candles">&lt;button <b>command</b>="--toggle" value="candles"&gt;</span></pre>
+</div>
+</div></div>
+</div>
+</section>
 
-  <section id="bind">
-    <div class="wrap mx">
-      <div class="sy4 an-rise">
-        <h2>It binds by key, not by expression.</h2>
-        <p>An input with <code>data-model</code> writes to the state; anything with <code>data-watch</code> reads from it; <code>data-bind</code> mirrors values into attributes; a <code>&lt;button command="--inc"&gt;</code> changes it with no handler at all. Keys can be dotted paths. There is no expression language and nothing is evaluated, which is why minim runs under a strict Content-Security-Policy. The panel on the right is the state of this page, live.</p>
-      </div>
-      <div class="gr g8 m-c2 mt8 an-rise">
-        <div class="r2 bs p6">
-          <p class="t4 b mb4">Change the state</p>
-          <div class="fields">
-            <label>Name <input data-model="name" placeholder="Type your name"></label>
-            <label>Text <input data-model="text"></label>
-            <label>Favorites <input data-model="favorites"></label>
-            <label>City <small>user.city</small> <input data-model="user.city"></label>
-            <label>Number <small>min … max</small> <input type="number" data-model="number" data-bind="min:smallest max:largest"></label>
-            <label>Min <input type="number" data-model="smallest" data-bind="max:largest"></label>
-            <label>Max <input type="number" data-model="largest" data-bind="min:smallest"></label>
-          </div>
-          <label><input type="checkbox" data-model="showName"> Show the greeting</label>
-          <p class="t2 b mt5 mb2">Or press a button — no handlers, no <code>onclick</code>, just <code>command</code></p>
-          <p class="f fw g2">
-            <button type="button" commandfor="root" command="--inc" value="count" class="r bs2 ci px4 py2 an-fx btn">count +1</button>
-            <button type="button" commandfor="root" command="--toggle" value="showName" class="r bs2 ci px4 py2 an-fx btn">toggle greeting</button>
-            <button type="button" commandfor="root" command="--set" data-key="text" value="tiramisu" class="r bs2 ci px4 py2 an-fx btn">text = tiramisu</button>
-            <button type="button" commandfor="root" command="--push" data-key="todos" data-as="text" value="call mom" class="r bs2 ci px4 py2 an-fx btn">add a todo</button>
-          </p>
-        </div>
-        <div class="r2 bs p6">
-          <p class="t4 b mb4">What the page sees</p>
-          <p class="t4 sb mb4" data-show="showName" hidden>Hello, <span data-watch="name"></span>. The text says “<span data-watch="text">fruit salad</span>” and your favorites are <span data-watch="favorites">🥥 🍓 🍍</span>.</p>
-          <div class="json">{
-  "name": "<span data-watch="name"></span>",
-  "showName": <span data-watch="showName">false</span>,
-  "text": "<span data-watch="text">fruit salad</span>",
-  "favorites": "<span data-watch="favorites">🥥 🍓 🍍</span>",
-  "number": <span data-watch="number">22</span>,
-  "smallest": <span data-watch="smallest">11</span>,
-  "largest": <span data-watch="largest">23</span>,
-  "count": <span data-watch="count">0</span>,
-  "user": { "city": "<span data-watch="user.city">Punta Gorda</span>" },
-  "todos": [ <span data-watch="todos.length">2</span> items ],
-  "level": <span data-watch="level">40</span>,
-  "accent": "<span data-watch="accent">#1a7a37</span>",
-  "spin": <span data-watch="spin">false</span>
-}</div>
-        </div>
-      </div>
-      <pre class="r bs p4 mt8 an-rise"><code>&lt;script type="application/json" data-state="app"&gt;{ "name": "", "count": 0, "showName": false }&lt;/script&gt;
+<section class="sec" id="menu">
+<div class="wrap mx">
+<div class="menu"><div>
+<h2>Menu</h2>
+<p class="ctr mx mt4 bal" style="font-size:1.2rem;line-height:1.4">Seven attributes, and the buttons you already have. That is everything minim serves.</p>
+<div class="cols">
+<div>
+<h3>To start</h3>
+<ul>
+<li class="dish"><div><code>data-watch</code><span>table for <b data-watch="guests.length">3</b></span></div><p>Shows a value, and keeps it right.</p></li>
+<li class="dish"><div><code>data-model</code><input class="text" data-model="host" placeholder="Your name" aria-label="Your name" autocomplete="off" maxlength="18"></div><p>Ties a field to a value, both ways.</p></li>
+<li class="dish"><div><code>data-show</code><span><span class="nohost">nobody yet</span><span data-show="host" hidden>Good evening, <b data-watch="host"></b>.</span></span></div><p>There when it is true, gone when it isn't. Fill in your name above.</p></li>
+</ul>
+<h3>To drink</h3>
+<ul>
+<li class="dish"><div><code>command</code><span class="f ac g2"><button type="button" class="press tiny an-fx" commandfor="root" command="--inc" value="glasses" data-step="-1" aria-label="One glass less">−</button><b class="tn"><span data-watch="glasses">3</span> glasses</b><button type="button" class="press tiny an-fx" commandfor="root" command="--inc" value="glasses" aria-label="One more glass">+</button></span></div><p>A plain button that changes a value: set, toggle, add, push or remove. No handler.</p></li>
+</ul>
+</div>
+<div>
+<h3>Mains</h3>
+<ul>
+<li class="dish" data-class="hot:chili"><div><code>data-class</code><label class="f ac g2 cp"><input type="checkbox" data-model="chili" style="width:20px;height:20px;accent-color:#b5301b"> <b>chili</b></label></div><p>Adds a class when something is true.</p></li>
+<li class="dish"><div><code>data-bind</code><span class="f ac g3"><input class="slide" type="range" min="1" max="7" value="3" data-model="helping" aria-label="Size of your helping" style="width:min(26vw,110px)"><i class="plate" data-bind="--s:helping" aria-hidden="true"></i></span></div><p>Puts a value in an attribute, or in a CSS variable.</p></li>
+<li class="dish"><div><code>data-each</code><span class="sides"><template data-each="sides"><span data-watch="$.name"></span></template></span></div><p>One template, served once for every item in a list.</p></li>
+<li class="dish"><div><code>data-command</code><span>press Enter</span></div><p>Runs a command from any event, like the Enter that seats a guest.</p></li>
+</ul>
+</div>
+</div>
+<p class="small mt6 ctr mx" style="max-width:70ch"><i>Allergens: contains no eval, no build step and no dependencies. Attributes name values, never code, so it can be served under a strict Content-Security-Policy.</i></p>
+</div></div>
+</div>
+</section>
 
-&lt;input data-model="name"&gt;
-&lt;p data-show="showName" hidden&gt;Hello, &lt;b data-watch="name"&gt;&lt;/b&gt;&lt;/p&gt;
-&lt;button type="button" commandfor="root" command="--inc" value="count"&gt;count +1&lt;/button&gt;</code></pre>
-    </div>
-  </section>
+<section class="sec wall oh" id="napkin">
+<div class="wrap mx gr g8 half flip">
+<div class="napkin"><pre id="lite">&lt;script&gt;/*! minim herton.work */
+"use strict";(()=&gt;{let u,f;const i=new Set,m=new WeakMap,y=new WeakMap,v=Symbol(),M=(t,n)=&gt;{const e=m.get(t)||m.set(t,new Map).get(t);return e.get(n)||e.set(n,new Set).get(n)},N=(t,n)=&gt;{if(u){const e=M(t,n);e.add(u),u.d.add(e)}},w=(t,n)=&gt;{m.get(t)?.get(n)?.forEach(e=&gt;i.add(e)),i.size&amp;&amp;!f&amp;&amp;(f=1,queueMicrotask(q))},q=()=&gt;{for(let t=0;i.size&amp;&amp;t&lt;99;t++){const n=[...i];i.clear(),n.forEach(e=&gt;e())}i.size&amp;&amp;console.error("minim: effect loop"),i.clear(),f=0},E=t=&gt;{const n=()=&gt;{e.d.forEach(s=&gt;s.delete(e)),e.d.clear()},e=()=&gt;{if(!e.x){n();const s=u;u=e;try{t(a)}finally{u=s}}},a=()=&gt;{e.x=1,n()};return e.d=new Set,e(),a},g=t=&gt;{if(!t||typeof t!="object"||t[v])return t;let n=y.get(t);return n||y.set(t,n=new Proxy(t,{get:(e,a)=&gt;a==v?e:(N(e,a),g(e[a])),set(e,a,s){const c=a in e,o=e[a];return e[a]=s,(!c||!Object.is(o,s))&amp;&amp;w(e,a),c||Array.isArray(e)&amp;&amp;w(e,"length"),!0}})),n},p=(t,n)=&gt;n.split(".").reduce((e,a)=&gt;e?.[a],t),h=(t,n,e)=&gt;{const a=n.split("."),s=a.pop();a.reduce((c,o)=&gt;c[o],t)[s]=e},A=t=&gt;t!==""&amp;&amp;!isNaN(t)?+t:t,C=(t,n)=&gt;{const{model:e,watch:a,show:s,bind:c}=t.dataset,o=r=&gt;E(d=&gt;t.isConnected?r():d());if(e){const r=t.type=="checkbox",d=t.type=="number"||t.type=="range";o(()=&gt;{const l=p(n,e)??"";r?t.checked=!!l:t.value!=l&amp;&amp;(t.value=l)}),t.oninput=()=&gt;h(n,e,r?t.checked:d&amp;&amp;t.value!==""?t.valueAsNumber:t.value)}a&amp;&amp;o(()=&gt;t.textContent=p(n,a)??""),s&amp;&amp;o(()=&gt;t.hidden=!p(n,s)),c&amp;&amp;c.split(" ").forEach(r=&gt;{const[d,l]=r.split(":");l&amp;&amp;o(()=&gt;{const b=p(n,l);b==null||b===!1?t.removeAttribute(d):t.setAttribute(d,b===!0?"":b)})})},k=(t,n)=&gt;{const e=new WeakSet,a=s=&gt;s.querySelectorAll&amp;&amp;[s,...s.querySelectorAll("[data-model],[data-watch],[data-show],[data-bind]")].forEach(c=&gt;c.dataset&amp;&amp;!e.has(c)&amp;&amp;(e.add(c),C(c,n)));a(t),new MutationObserver(s=&gt;s.forEach(c=&gt;c.addedNodes.forEach(a))).observe(t,{childList:1,subtree:1}),t.addEventListener("command",s=&gt;{const c=s.source,o=s.command,r=c.dataset.key||c.value,d=p(n,r);o=="--set"?h(n,r,A(c.value)):o=="--toggle"?h(n,r,!d):o=="--inc"?h(n,r,(d||0)+ +(c.dataset.step||1)):o=="--push"&amp;&amp;d.push(A(c.value))})},x=()=&gt;document.querySelectorAll('script[type="application/json"][data-state]').forEach(t=&gt;k(document.getElementById(t.dataset.root)||document.body,globalThis[t.dataset.state||"state"]=g(JSON.parse(t.textContent))));globalThis.minim={reactive:g,effect:E,bind:k},document.body?x():addEventListener("DOMContentLoaded",x)})();&lt;/script&gt;</pre></div>
+<div class="sy5">
+<h2 class="ro-show">The whole library fits on a napkin.</h2>
+<p class="lead">1,268 bytes when it travels. Copy it, paste it into your page's head, and there is nothing to install and no request to wait for.</p>
+<p><button type="button" class="cmd r px5 an-fx" data-copy data-from="#lite"><span class="ro-swap"><span>Copy the napkin</span><span>Copied, all of it</span></span></button></p>
+<p>It serves <code>data-model</code>, <code>data-watch</code>, <code>data-show</code>, <code>data-bind</code> and the buttons. For lists, classes and CSS variables, like the table above, take the full 2,777 bytes from npm or a link:</p>
+<pre class="small" style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@labs_kai/minim@3/dist/index.js"&gt;&lt;/script&gt;</pre>
+</div>
+</div>
+</section>
 
-  <section class="field">
-    <div class="wrap mx gr g8 m-c2 wr ac">
-      <div class="sy4 an-rise">
-        <h2>Buttons without JavaScript.</h2>
-        <p>Plain <code>&lt;button command="--inc" commandfor="root"&gt;</code> elements. The browser's Invoker Commands API delivers the click as a <code>command</code> event and minim applies it to the state — the same key the panel above shows. Nothing to wire.</p>
-        <p class="f fw g2">
-          <button type="button" commandfor="root" command="--inc" value="count" class="r px4 py2 an-fx">count +1</button>
-          <button type="button" commandfor="root" command="--inc" value="count" data-step="-1" class="r px4 py2 an-fx">count −1</button>
-        </p>
-      </div>
-      <div class="an-rise">
-        <div class="big b tn" data-watch="count" aria-live="polite">0</div>
-        <p>clicks, and <b data-watch="todos.length">2</b> todos</p>
-      </div>
-    </div>
-  </section>
+<section class="sec field" id="server">
+<div class="wrap mx gr g7">
+<div class="gr g6 head"><h2 class="ro-show">Your server sets the table.</h2>
+<p class="lead">It already writes the page. Let it print the state next to it, and minim picks up from there: the right words are on screen before any script has run.</p></div>
+<div class="ro-tabs tabs" role="radiogroup" aria-label="Your server's language"><label><input type="radio" name="from" value="php" data-model="from" checked>PHP</label><label><input type="radio" name="from" value="laravel" data-model="from">Laravel</label><label><input type="radio" name="from" value="rails" data-model="from">Rails</label><label><input type="radio" name="from" value="node" data-model="from">Node</label></div>
+<div class="kitchen" data-from="php" data-bind="data-from:from"><pre class="php">&lt;script type="application/json" <b>data-state</b>="app"&gt;
+&lt;?= <b>json_encode</b>(<b>$state</b>, JSON_HEX_TAG | JSON_HEX_AMP) ?&gt;
+&lt;/script&gt;
 
-  <section>
-    <div class="wrap mx gr g8 m-c2 wl">
-      <div class="r2 bs p6 an-rise">
-        <p class="t4 b mb4">Todos</p>
-        <input data-command="keydown.Enter:--push" data-key="todos" data-as="text" placeholder="What needs doing? Press Enter" aria-label="New todo">
-        <ul class="todos p0 m0" style="list-style:none">
-          <template data-each="todos">
-            <li class="f ac g3 r bg px4 py3 mt2 an-in">
-              <input type="checkbox" data-model="$.done" aria-label="Done">
-              <span class="x" data-watch="$.text" data-class="done:$.done"></span>
-              <button type="button" commandfor="root" command="--remove" data-key="todos" value="$i" aria-label="Remove" class="r bs2 ci px3 py1 an-fx btn">×</button>
-            </li>
-          </template>
-        </ul>
-      </div>
-      <div class="sy4 an-rise">
-        <h2>A list, animated, still no JavaScript.</h2>
-        <p>Type and press <kbd>Enter</kbd>: that's <code>data-command="keydown.Enter:--push"</code> on the input. Each item is stamped from a <code>&lt;template data-each="todos"&gt;</code> where <code>$</code> is the item, <code>$.done</code> one of its fields and <code>$i</code> its index.</p>
-        <p>Adding and removing animates through the View Transitions API where the browser has it (<code>an-vt</code>), and with <code>@starting-style</code> everywhere else (<code>an-in</code> on each item). The input and the "add a todo" button carry <code>data-as="text"</code>, so what they push is an object like the two items the page started with.</p>
-      </div>
-    </div>
-  </section>
+&lt;h2&gt;Table for &lt;span <b>data-watch</b>="guests.length"&gt;&lt;?= count(<b>$state</b>['guests']) ?&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;p <b>data-show</b>="open"&lt;?= <b>$state</b>['open'] ? '' : ' hidden' ?&gt;&gt;We are open.&lt;/p&gt;</pre>
+<pre class="laravel">&lt;script type="application/json" <b>data-state</b>="app"&gt;
+<b>@json</b>(<b>$state</b>)
+&lt;/script&gt;
 
-  <section class="bs an-tone an-vt" data-bind="--acc:accent">
-    <div class="wrap mx">
-      <div class="sy4 an-rise">
-        <h2>State drives CSS, and CSS does the animation.</h2>
-        <p><code>data-bind</code> also writes CSS custom properties, and <code>data-class</code> toggles classes. The transitions and keyframes live in the stylesheet — here they are sscss's motion utilities, <code>an-grow</code>, <code>an-spin</code>, <code>an-tone</code> — and state only flips the switch. This section's accent, the bar and the spinning mark are all driven by the keys shown in the panel at the top of the page.</p>
-      </div>
-      <div class="gr g8 m-c2 mt8 an-rise">
-        <div class="r2 bg p6">
-          <label>Level: <span data-watch="level">40</span>% <input type="range" min="0" max="100" data-model="level" aria-label="Level"></label>
-          <div class="meter bs2 rp oh my4" data-bind="--pct:level" role="progressbar" aria-label="Level" aria-valuemin="0" aria-valuemax="100"><b class="bk hf ba rp an-grow an-tone"></b></div>
-          <p class="f fw g2">
-            <button type="button" commandfor="root" command="--inc" value="level" data-step="10" class="r bs2 ci px4 py2 an-fx btn">+10</button>
-            <button type="button" commandfor="root" command="--inc" value="level" data-step="-10" class="r bs2 ci px4 py2 an-fx btn">−10</button>
-          </p>
-        </div>
-        <div class="r2 bg p6">
-          <label>Accent of this section <input type="color" data-model="accent" aria-label="Accent color"></label>
-          <p class="f fw g2">
-            <button type="button" commandfor="root" command="--set" data-key="accent" value="#e5484d" class="r bs2 ci px4 py2 an-fx btn">red</button>
-            <button type="button" commandfor="root" command="--set" data-key="accent" value="#1a7a37" class="r bs2 ci px4 py2 an-fx btn">green</button>
-            <button type="button" commandfor="root" command="--toggle" value="spin" class="r bs2 ci px4 py2 an-fx btn">spin</button>
-          </p>
-          <p><span class="mark ib b ca an-tone" data-class="an-spin:spin">minim</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
+&lt;h2&gt;Table for &lt;span <b>data-watch</b>="guests.length"&gt;{{ count(<b>$state</b>['guests']) }}&lt;/span&gt;&lt;/h2&gt;
+&lt;p <b>data-show</b>="open" @if (! <b>$state</b>['open']) hidden @endif&gt;We are open.&lt;/p&gt;</pre>
+<pre class="rails">&lt;script type="application/json" <b>data-state</b>="app"&gt;
+&lt;%= raw <b>json_escape</b>(<b>@state</b>.to_json) %&gt;
+&lt;/script&gt;
 
-  <section>
-    <div class="wrap mx gr g8 m-c2">
-      <div class="sy4 an-rise">
-        <h2>A native dialog, the same state.</h2>
-        <p>The browser's own <code>command="show-modal"</code> opens a <code>&lt;dialog&gt;</code>. The fields inside bind to the same keys as everything else, so the greeting and the panel at the top update behind the modal while you type.</p>
-        <p class="f fw g2"><button type="button" class="r ba cw px4 py2 an-fx" commandfor="profile" command="show-modal">Edit profile</button></p>
-        <dialog id="profile" class="sh">
-          <p class="t4 b mb4">Profile</p>
-          <label>Name <input data-model="name"></label>
-          <label>City <input data-model="user.city"></label>
-          <label><input type="checkbox" data-model="showName"> Show the greeting</label>
-          <button type="button" class="r ba cw px4 py2 an-fx" commandfor="profile" command="close">Done</button>
-        </dialog>
-      </div>
-      <div class="sy4 an-rise">
-        <h2>Markup that arrives later binds itself.</h2>
-        <p>A <code>fetch</code> response, an htmx swap, a PHP partial — anything inserted after load is picked up by a MutationObserver and bound. Removed markup lets go of its bindings. The only script written for this page is the three lines that fake the fragment below.</p>
-        <p class="f fw g2"><button type="button" id="inject" class="r bs2 ci px4 py2 an-fx btn">Inject a fragment</button> <button type="button" id="remove" class="r bs2 ci px4 py2 an-fx btn">Remove it</button></p>
-        <div id="late"></div>
-      </div>
-    </div>
-  </section>
+&lt;h2&gt;Table for &lt;span <b>data-watch</b>="guests.length"&gt;&lt;%= <b>@state</b>[:guests].size %&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;p <b>data-show</b>="open" &lt;%= "hidden" unless <b>@state</b>[:open] %&gt;&gt;We are open.&lt;/p&gt;</pre>
+<pre class="node">const json = <b>JSON.stringify</b>(state).replace(/&lt;/g, "\\u003c");
 
-  <section>
-    <div class="wrap mx gr g8 m-c2 wl">
-      <div class="sy4 an-rise">
-        <h2>Use it.</h2>
-        <p>Paste the lite build into <code>&lt;head&gt;</code> and your page makes no request for a script at all, which is how this page scores what it scores. Or load the module build, which adds lists, classes, CSS variables and element commands.</p>
-        <pre class="r bs p4"><code>&lt;!-- paste-in: 1.2 KB, the snippet is in lite/README.md --&gt;
-&lt;script&gt;/* minim.min.js */&lt;/script&gt;
+res.send(`&lt;script type="application/json" <b>data-state</b>="app"&gt;${json}&lt;/script&gt;
+&lt;h2&gt;Table for &lt;span <b>data-watch</b>="guests.length"&gt;${state.guests.length}&lt;/span&gt;&lt;/h2&gt;
+&lt;p <b>data-show</b>="open"${state.open ? "" : " hidden"}&gt;We are open.&lt;/p&gt;`);</pre></div>
+<div class="gr g6 half">
+<div class="sy4"><h3>Someone is late?</h3><p>HTML that arrives after the page binds itself: a fetch, an htmx swap, a partial from your server. Open the door, then change the table above.</p>
+<p><button type="button" class="get r an-fx" id="door" style="background:#f2b430;color:#0c2b2e">Answer the door</button></p></div>
+<div id="late" class="sy4" aria-live="polite"></div>
+</div>
+</div>
+</section>
 
-&lt;!-- or the module build, auto-boots --&gt;
-&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@labs_kai/minim@3/dist/index.js"&gt;&lt;/script&gt;
+<section class="sec bs" id="bill">
+<div class="wrap mx gr g8 half">
+<div class="sy5"><h2 class="ro-show">The bill, please.</h2>
+<p class="lead">minim is the lightest thing at the table. The others keep state in the page and bind it to plain HTML too, with more on the menu. Everyone was weighed the same way.</p>
+<p class="small cm">Bytes after gzip, on Dec 22, 2026: petite-vue 0.4.1 and Alpine.js 3.17.6 from npm, minified with terser. The <a href="https://github.com/hertonwork/minim#the-numbers">README</a> has more.</p></div>
+<div class="receipt"><div class="bill"><h3>What it costs to load</h3>
+<ul class="mt5"><li class="ours"><span class="f jb g3"><span>minim, the napkin</span><span class="tn nw">1,268 B</span></span><i class="bar" style="width:6.7%"></i></li>
+<li class="ours"><span class="f jb g3"><span>minim, everything</span><span class="tn nw">2,777 B</span></span><i class="bar" style="width:14.6%"></i></li>
+<li><span class="f jb g3"><span>petite-vue</span><span class="tn nw">6,953 B</span></span><i class="bar" style="width:36.6%"></i></li>
+<li><span class="f jb g3"><span>Alpine.js</span><span class="tn nw">19,018 B</span></span><i class="bar" style="width:100.0%"></i></li></ul>
+<p class="ctr mt5">Service is included.</p></div></div>
+</div>
+</section>
 
-&lt;!-- npm --&gt;
-npm i @labs_kai/minim</code></pre>
-      </div>
-      <div class="sy4 an-rise">
-        <p class="t4 b m0">What a page needs</p>
-        <p>A JSON state tag. Attributes that name keys: <code>data-model</code>, <code>data-watch</code>, <code>data-show</code>, <code>data-bind</code>, <code>data-class</code>, <code>data-each</code>, <code>data-command</code>. Buttons with <code>command</code>. That's the whole API.</p>
-        <p class="t4 b m0 mt6">And for the look</p>
-        <p>This page is styled with <a href="https://sscss.herton.work/">sscss</a>: short utility classes, generated into one <code>&lt;style&gt;</code> with only the rules used, dark mode and the motion utilities included. minim lite and the sscss core are 1.6 KB together.</p>
-        <p class="f fw g2 mt6"><a class="r ba cw px4 py3 nu sb ib an-fx" href="https://github.com/hertonwork/minim">Read the README</a> <a class="r bs2 ci px4 py3 nu sb ib an-fx btn" href="https://github.com/hertonwork/sscss">sscss</a></p>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="agent">
+<div class="wrap mx gr g8 half">
+<div class="sy5"><h2 class="ro-show">Or let your agent cook.</h2>
+<p class="lead">minim comes with a skill. Your coding agent reads it before it starts, writes the page with these attributes, and runs a check on its own work before it says it is done.</p>
+<p><a class="ro-line sb" href="https://github.com/hertonwork/minim/blob/main/skills/minim-page/SKILL.md">Read the skill</a></p></div>
+<div class="agent"><pre id="prompt">Set up minim's skill in this project: npx skills add hertonwork/minim --skill minim-page
 
+1. Read its SKILL.md and scripts first, and tell me what they do.
+2. Then ask me what page I need.
+3. Build it as one HTML file: the state in a JSON tag, minim's attributes for everything that changes, and no JavaScript unless there is no other way.
+4. Run the skill's check on it, and fix what it finds before you show me.</pre><button type="button" class="get r mt5 an-fx" data-copy data-from="#prompt"><span class="ro-swap"><span>Copy the prompt</span><span>Copied</span></span></button></div>
+</div>
+</section>
 </main>
-
-<footer class="py8 cm t1">
-  <div class="wrap mx">
-    <p>MIT. A <i>minim</i> is the smallest unit of liquid measure, and a palindrome. Made in Florida by <a href="https://github.com/hertonwork">Herton</a>. <a href="https://github.com/hertonwork/minim/blob/main/index.html">Source of this page</a>.</p>
-  </div>
+<footer class="wall">
+<div class="wrap mx pt9 pb7"><h2 class="ro-show">Push your chair back in.</h2></div>
+<div class="shelf"><ul class="wrap mx gr c4"><li><a class="nu" href="#top"><i class="back"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#chair"/></svg></i><b>minim</b><span class="small">Makes your HTML react.</span></a></li><li><a class="nu" href="https://sscss.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#broom"/></svg><b>sscss</b><span class="small">Writes only the CSS you use.</span></a></li><li><a class="nu" href="https://rotor.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#clock"/></svg><b>rotor</b><span class="small">Adds motion, one class at a time.</span></a></li><li><a class="nu" href="https://solos.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#sun"/></svg><b>solos</b><span class="small">Serves it all from one file.</span></a></li></ul></div>
+<p class="wrap mx small pt7 pb5 fine">See them together at <a href="https://jeito.dev/">jeito.dev</a>, as skills your coding agent can learn. Designed and built by <a href="https://herton.work/">Herton Fontineli</a>, MIT license.</p>
+<p class="giant ro-letters" aria-hidden="true" data-word="minim"><span>m</span><span>i</span><span>n</span><span>i</span><span>m</span></p>
 </footer>
-
-<!-- 2. minim, inlined (dist/minim.min.js). Everything above is wired by the time this finishes evaluating. -->
 <script>/*! minim herton.work */
 "use strict";var minim=(()=>{var M=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var z=Object.getOwnPropertyNames;var F=Object.prototype.hasOwnProperty;var U=(e,t)=>{for(var r in t)M(e,r,{get:t[r],enumerable:!0})},G=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of z(t))!F.call(e,o)&&o!==r&&M(e,o,{get:()=>t[o],enumerable:!(n=V(t,o))||n.enumerable});return e};var Q=e=>G(M({},"__esModule",{value:!0}),e);var ne={};U(ne,{JsUpdatr:()=>ee,bind:()=>R,boot:()=>L,default:()=>te,effect:()=>f,minim:()=>P,reactive:()=>y,tick:()=>B});var v=null,E=new Set,O=!1,C=class{constructor(t,r){this.fn=t;r?.addEventListener("abort",()=>this.dispose(),{once:!0}),this.run()}fn;deps=new Set;disposed=!1;run(){if(this.disposed)return;for(let r of this.deps)r.delete(this);this.deps.clear();let t=v;v=this;try{this.fn()}finally{v=t}}dispose(){this.disposed=!0;for(let t of this.deps)t.delete(this);this.deps.clear()}};function X(e){E.add(e),O||(O=!0,queueMicrotask(Y))}function Y(){let e=0;try{for(;E.size;){if(++e>100){E.clear(),console.error("minim: effect loop (an effect keeps writing what it reads)");break}let t=[...E];E.clear();for(let r of t)r.run()}}finally{O=!1}}var x=Symbol("iterate"),N=Symbol("raw"),H=new WeakMap,q=new WeakMap;function $(e,t){if(!v)return;let r=H.get(e);r||H.set(e,r=new Map);let n=r.get(t);n||r.set(t,n=new Set),n.add(v),v.deps.add(n)}function b(e,t){let r=H.get(e)?.get(t);if(r)for(let n of r)X(n)}function y(e){if(e===null||typeof e!="object"||e[N])return e;let t=q.get(e);if(t)return t;let r=new Proxy(e,{get(n,o,s){if(o===N)return n;$(n,o);let i=Reflect.get(n,o,s);return i!==null&&typeof i=="object"?y(i):i},set(n,o,s,i){let c=Object.hasOwn(n,o),d=n[o],u=Reflect.set(n,o,s?.[N]??s,i);return c?Object.is(d,s)||b(n,o):(b(n,o),b(n,x),Array.isArray(n)&&b(n,"length")),u},deleteProperty(n,o){let s=Object.hasOwn(n,o),i=Reflect.deleteProperty(n,o);return s&&(b(n,o),b(n,x)),i},has(n,o){return $(n,o),Reflect.has(n,o)},ownKeys(n){return $(n,x),Reflect.ownKeys(n)}});return q.set(e,r),r}function f(e,{signal:t}={}){let r=new C(e,t);return()=>r.dispose()}var B=()=>Promise.resolve(),T="[data-model],[data-watch],[data-show],[data-bind],[data-class],[data-each],[data-command]",k=new WeakSet,m=(e,t,r)=>r&&t[0]==="$"?t==="$i"?r.$i:t==="$"?r.$:m(r.$,t.slice(2)):t.split(".").reduce((n,o)=>n?.[o],e),S=(e,t,r,n)=>{if(n&&t[0]==="$"){if(t==="$"){n.list[n.$i]=r;return}e=n.$,t=t.slice(2)}let o=t.split("."),s=o.pop();o.reduce((i,c)=>i[c],e)[s]=r},I=e=>e==="true"?!0:e==="false"?!1:e!==""&&!isNaN(Number(e))?Number(e):e,Z=e=>{let t=I(e);return String(t)===e?t:e},W=e=>e.trim().split(/\s+/).map(t=>t.split(":")).filter(([t,r])=>t&&r);function j(e,t,r,n){let o=r,s=o.dataset,i=s.key??o.value,c=m(e,i,n);switch(t){case"--set":S(e,s.key,I(o.value),n);break;case"--toggle":S(e,i,!c,n);break;case"--inc":S(e,i,(c||0)+Number(s.step??1),n);break;case"--push":if(o.value!==""){let d=I(o.value);c.push(s.as?{[s.as]:d}:d),o instanceof HTMLInputElement&&(o.value="")}break;case"--remove":c.splice(Number(o.value),1);break}}var _=0;function D(e,t,r,n){if(k.has(e))return;k.add(e),r.addEventListener("abort",()=>k.delete(e),{once:!0});let o=e.dataset;if(o.model!=null){let s=e,i=s.type==="checkbox",c=s.type==="radio",d=s.type==="number"||s.type==="range",u=()=>i?s.checked:c?Z(s.value):d&&s.value!==""?s.valueAsNumber:s.value;f(()=>{let a=m(t,o.model,n)??"";i?s.checked=!!a:c?s.checked=String(a)===s.value:s.value!==String(a)&&(s.value=String(a))},{signal:r}),s.addEventListener("input",()=>{(!c||s.checked)&&S(t,o.model,u(),n)},{signal:r})}if(o.watch!=null&&f(()=>{e.textContent=String(m(t,o.watch,n)??"")},{signal:r}),o.show!=null&&f(()=>{e.hidden=!m(t,o.show,n)},{signal:r}),o.bind!=null)for(let[s,i]of W(o.bind))f(()=>{let c=m(t,i,n),d=c==null||c===!1;s.startsWith("--")?d?e.style.removeProperty(s):e.style.setProperty(s,String(c)):d?e.removeAttribute(s):e.setAttribute(s,c===!0?"":String(c))},{signal:r});if(o.class!=null)for(let[s,i]of W(o.class))f(()=>{e.classList.toggle(s,!!m(t,i,n))},{signal:r});if(o.command!=null){let[s,i]=o.command.split(":"),[c,d]=s.split(".");e.addEventListener(c,u=>{(!d||u.key===d)&&j(t,i,e,n)},{signal:r})}if(o.each!=null&&e instanceof HTMLTemplateElement){let s=_++,i=[],c,d=!0;r.addEventListener("abort",()=>c?.abort(),{once:!0}),f(()=>{let u=m(t,o.each,n),a=Array.isArray(u)?[...u]:[],l=()=>{c?.abort(),c=new AbortController,i.forEach(g=>g.remove()),i=[],a.forEach((g,A)=>{let h=e.content.cloneNode(!0),J={$:g,$i:A,list:u};h.querySelectorAll("*").forEach(p=>{for(let w of p.attributes)w.value==="$i"?w.value=String(A):w.value==="$"&&(w.value=String(g))}),h.querySelectorAll(T).forEach(p=>D(p,t,c.signal,J));for(let p of h.childNodes)p instanceof HTMLElement&&(p.style.viewTransitionName=`minim-${s}-${A}`);i.push(...h.childNodes),e.before(h)})},K=document.startViewTransition;d||!K?l():K.call(document,l),d=!1},{signal:r})}}function R(e,t,{commands:r=!0}={}){let n=new AbortController,{signal:o}=n,s=new WeakMap,i=a=>{if(s.has(a)||k.has(a))return;let l=new AbortController;o.addEventListener("abort",()=>l.abort(),{once:!0}),s.set(a,l),D(a,t,l.signal)},c=a=>{a instanceof Element&&(a.matches(T)&&i(a),a.querySelectorAll(T).forEach(i))},d=a=>{if(a instanceof Element)for(let l of[a,...a.querySelectorAll(T)])s.get(l)?.abort(),s.delete(l)};c(e);let u=new MutationObserver(a=>{for(let l of a)l.removedNodes.forEach(d),l.addedNodes.forEach(c)});return u.observe(e,{childList:!0,subtree:!0}),o.addEventListener("abort",()=>u.disconnect(),{once:!0}),r&&("command"in HTMLButtonElement.prototype?e.addEventListener("command",a=>{let l=a;l.command.startsWith("--")&&j(t,l.command,l.source)},{signal:o}):e.addEventListener("click",a=>{let l=a.target.closest('button[command^="--"]');l&&l.getAttribute("commandfor")===e.id&&j(t,l.getAttribute("command"),l)},{signal:o})),n}function L(e=document){e.querySelectorAll('script[type="application/json"][data-state]').forEach(t=>{let r=t.dataset.state||"state",n=y(JSON.parse(t.textContent||"{}"));globalThis[r]=n;let o=t.dataset.root&&e.getElementById(t.dataset.root)||e.body;R(o,n)})}typeof document<"u"&&(document.body?L():document.addEventListener("DOMContentLoaded",()=>L()));var P={reactive:y,effect:f,bind:R,tick:B,boot:L,observe:y,run:f},ee=P,te=P;return Q(ne);})();</script>
-
-<!-- The ocean: skills/shader-hero (harness + ocean scene), assembled, minified and inlined by the build. Starts after load, when the browser is idle. -->
-<script>/*! shader-hero herton.work */
-const init=()=>{const c={selector:"canvas.sea",hash:"#ocean",frag:`uniform vec3 sky,deep,sun,sunc;
-float w(vec2 p,vec2 d,float f,float s){float x=dot(p,d)*f+t*s;return pow(1.-abs(sin(x)),1.7);}
-vec2 warp(vec2 p){return p+.35*vec2(sin(p.y*.5+t*.12),cos(p.x*.45-t*.1));}
-float hm(vec2 p){p=warp(p);float a=.5,s=0.;vec2 d=vec2(.8,.6);
-for(int i=0;i<3;i++){s+=a*(w(p,d,1.,.5)*.65+w(p,vec2(-d.y,d.x),1.37,.35)*.35);p=mat2(1.6,1.2,-1.2,1.6)*p;d=mat2(.7,.7,-.7,.7)*d;a*=.44;}return s;}
-float h(vec2 p){p=warp(p);float a=.5,s=0.;vec2 d=vec2(.8,.6);
-for(int i=0;i<4;i++){s+=a*(w(p,d,1.,.5)*.65+w(p,vec2(-d.y,d.x),1.37,.35)*.35);p=mat2(1.6,1.2,-1.2,1.6)*p;d=mat2(.7,.7,-.7,.7)*d;a*=.44;}return s;}
-vec3 nrm(vec2 p,float e){float c=h(p);return normalize(vec3(h(p-vec2(e,0.))-c,e,h(p-vec2(0.,e))-c));}
-void main(){
-vec2 uv=(gl_FragCoord.xy*2.-r)/r.y;
-vec3 ro=vec3(0.,2.6,t*.2),rd=normalize(vec3(uv.x*1.15,uv.y-.62,1.5));
-float dist=0.,ht=0.;vec3 p=ro;
-for(int i=0;i<16;i++){p=ro+rd*dist;ht=p.y-hm(p.xz);if(ht<.02||dist>60.)break;dist+=ht*.95;}
-p=ro+rd*dist;
-vec3 n=nrm(p.xz,.02+dist*.004);
-float fres=pow(1.-max(dot(n,-rd),0.),5.);
-vec3 refl=mix(sky,sunc,pow(max(dot(reflect(rd,n),sun),0.),48.)*.35);
-vec3 col=mix(deep,refl,fres*.7+.05);
-col+=sunc*pow(max(dot(reflect(rd,n),sun),0.),700.)*.9;
-col=mix(col,sky,smoothstep(-.005,.02,rd.y));
-col=mix(col,sky,1.-exp(-dist*.05));
-gl_FragColor=vec4(col,1.);}`,theme(t,r,a){const n=t("--bg"),A=t("--sea").some(Boolean)?t("--sea"):t("--acc");a("sky",r?n.map((s,y)=>s*.62+A[y]*.38):n),a("deep",r?A.map(s=>s*.5):A.map((s,y)=>s*.55+n[y]*.05)),a("sun",[.3,.22,.93].map(s=>s/Math.hypot(.3,.22,.93))),a("sunc",r?[.9,.95,1]:[1,1,.96])}};if(!c)return;const o=document.querySelector(c.selector);if(!o)return;const e=o.getContext("webgl",{antialias:!1,alpha:!0,premultipliedAlpha:!0});if(!e)return;const h=location.hash===c.hash,E=e.getExtension("WEBGL_debug_renderer_info");if(!h&&/swiftshader|llvmpipe|softpipe|software|mesa offscreen/i.test(E?e.getParameter(E.UNMASKED_RENDERER_WEBGL):"")||!h&&navigator.connection&&navigator.connection.saveData)return;const R=(t,r)=>{const a=e.createShader(t);return e.shaderSource(a,r),e.compileShader(a),a},i=e.createProgram();if(e.attachShader(i,R(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}")),e.attachShader(i,R(e.FRAGMENT_SHADER,"precision mediump float;uniform vec2 r;uniform float t;"+c.frag)),e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS))return;e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);const S=e.getAttribLocation(i,"p");e.enableVertexAttribArray(S),e.vertexAttribPointer(S,2,e.FLOAT,!1,0,0);const f=t=>e.getUniformLocation(i,t),P=f("r"),k=f("t"),D=t=>{const r=(t||"").trim().match(/^#([0-9a-f]{3,6})$/i);if(!r)return[0,0,0];const a=r[1].length===3?[...r[1]].map(n=>n+n).join(""):r[1];return[0,2,4].map(n=>parseInt(a.slice(n,n+2),16)/255)},v=document.documentElement,_=matchMedia("(prefers-color-scheme: dark)"),I=()=>{const t=v.dataset.theme;return t==="dark"||t!=="light"&&_.matches},F=()=>{const t=getComputedStyle(v);c.theme(r=>D(t.getPropertyValue(r)),I(),(r,a)=>a.length===3?e.uniform3fv(f(r),a):e.uniform1f(f(r),a))};F();const B=matchMedia("(prefers-reduced-motion: reduce)").matches;let m=c.scale||.5,l=0,p=0,g=!0,u=0,C=performance.now(),L=!h,w=0,b=0,x=0;const z=()=>{const t=Math.max(1,Math.round(o.clientWidth*m)),r=Math.max(1,Math.round(o.clientHeight*m));(t!==l||r!==p)&&(l=o.width=t,p=o.height=r,e.viewport(0,0,l,p),e.uniform2f(P,l,p))},M=t=>{if(u=0,z(),e.uniform1f(k,(t-C)/1e3),e.drawArrays(e.TRIANGLES,0,3),L){L=!1;const r=performance.now();if(e.finish(),performance.now()-r>40){o.remove();return}}o.classList.add("on"),w&&x<90&&(x++,t-w>19&&b++,x%30===0&&(b>8&&m>.2&&(m*=.7),b=0)),w=t,!B&&g&&!document.hidden&&(u=requestAnimationFrame(M))},d=()=>{u||(u=requestAnimationFrame(M))},T=()=>{F(),d()};_.addEventListener("change",T),new MutationObserver(T).observe(v,{attributes:!0,attributeFilter:["data-theme"]}),new IntersectionObserver(t=>{g=t[0].isIntersecting,g&&d()}).observe(o),document.addEventListener("visibilitychange",()=>{document.hidden||d()}),addEventListener("resize",d),d()};addEventListener("load",()=>"requestIdleCallback"in window?requestIdleCallback(init,{timeout:1500}):setTimeout(init,300));</script>
-
-<!-- Demo-only: fake a server fragment arriving later, so the late-DOM demo has something to show. -->
-<script>
-  document.getElementById('inject').onclick = () => document.getElementById('late').insertAdjacentHTML('beforeend',
-    '<p data-todo class="r bg px4 py3 mt3 an-in">A fragment inserted after load. It sees name = <em data-watch="name"></em></p>');
-  document.getElementById('remove').onclick = () => document.querySelector('[data-todo]')?.remove();
-</script>
+<!-- The only script written for this page: it plays the late guest, a piece of HTML that arrives after everything else. -->
+<script>document.getElementById("door").onclick=()=>document.getElementById("late").insertAdjacentHTML("beforeend",'<p class="late an-in">Sorry I am late. Table for <b data-watch="guests.length"></b>, right?</p>')</script>
+<script data-rotor>matchMedia("(prefers-reduced-motion:reduce)").matches||(o=>{for(const e of document.querySelectorAll(".ro-letters:not([data-at]),.ro-show:not([data-at])"))o.observe(e)})(new IntersectionObserver((r,o)=>{for(const{target:e,isIntersecting:v,boundingClientRect:b}of r)v?(e.classList.remove("ro-w"),o.unobserve(e)):(b.top>0||!b.height)&&e.classList.add("ro-w")},{rootMargin:"0px 0px -24px"}));addEventListener("click",async e=>{const b=e.target.closest?.("[data-copy]");if(b)try{await navigator.clipboard.writeText(b.dataset.copy||document.querySelector(b.dataset.from).textContent);const c=b.querySelector(".ro-swap")||b;c.classList.add("ro-on");setTimeout(()=>c.classList.remove("ro-on"),1600)}catch{}})</script>
 </body>
 </html>
