@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import minim, { JsUpdatr, reactive, effect, tick } from '../dist/index.js';
+import { assemble, note as shaderNote } from '../skills/shader-hero/scripts/inline.mjs';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), note = '/*! minim herton.work */';
+const times = (text, part) => text.split(part).length - 1;
 
 test('basic: effect re-runs on change', async () => {
   const s = reactive({ a: 1 }); let seen;
@@ -101,4 +109,23 @@ test('JsUpdatr v2 aliases: observe / run, and the JsUpdatr export', async () => 
   JsUpdatr.run(() => { result.number = state.age; });
   state.age = 23; await tick();
   assert.equal(result.number, 23);
+});
+
+test('every build says once where it came from', async () => {
+  for (const f of ['dist/minim.min.js', 'dist/index.js', 'lite/minim.min.js', 'skills/minim-page/assets/minim.min.js', 'skills/minim-page/assets/minim-lite.min.js']) {
+    const js = readFileSync(path.join(root, f), 'utf8');
+    assert.ok(js.startsWith(note), f); assert.equal(times(js, 'herton.work'), 1, f);
+  }
+  const scene = await assemble('ocean');
+  assert.ok(scene.startsWith(shaderNote)); assert.equal(times(scene, 'herton.work'), 1);
+});
+
+test('the inliners replace their own earlier copy, whichever build it was, and leave each other alone', () => {
+  const file = path.join(mkdtempSync(path.join(tmpdir(), 'minim-')), 'page.html');
+  const blank = '<!doctype html><html lang="en"><head><title>t</title></head><body><script><!--shader--></script><script><!--minim--></script></body></html>';
+  const inline = (skill, ...args) => execFileSync('node', [path.join(root, 'skills', skill, 'scripts/inline.mjs'), file, ...args], { stdio: 'pipe' });
+  const build = (...steps) => { writeFileSync(file, blank); for (const s of steps) inline(...s); return readFileSync(file, 'utf8'); };
+  const once = build(['minim-page', '--lite'], ['shader-hero', '--scene', 'flow']);
+  assert.equal(times(once, note), 1); assert.equal(times(once, shaderNote), 1);
+  assert.equal(build(['minim-page'], ['shader-hero', '--scene', 'ocean'], ['minim-page', '--lite'], ['shader-hero', '--scene', 'flow']), once);
 });

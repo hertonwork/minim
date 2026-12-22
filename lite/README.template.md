@@ -3,7 +3,7 @@
 Reactive state for server-rendered HTML in one `<script>` you paste into `<head>`. No install, no build, no import.
 Attributes name **state keys** — never JavaScript expressions — so nothing is `eval`'d and it runs under a strict CSP.
 
-__SIZE__ · MPL-2.0 · readable source: [`minim.js`](./minim.js) · module build with types: [`../`](../)
+__SIZE__ · MIT · readable source: [`minim.js`](./minim.js) · module build with types: [`../`](../)
 
 ## 1. Paste this into `<head>`
 

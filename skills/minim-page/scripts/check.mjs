@@ -76,10 +76,10 @@ for (const m of body.matchAll(/<a\b[^>]*>/gi)) if (!/\bhref=/.test(m[0])) fail(`
 // --- minim ---
 if (!has(/<script\b[^>]*type=["']application\/json["'][^>]*data-state/i)) fail('no <script type="application/json" data-state> state tag');
 else { try { for (const m of html.matchAll(/<script\b[^>]*type=["']application\/json["'][^>]*data-state[^>]*>([\s\S]*?)<\/script>/gi)) JSON.parse(m[1]); } catch (e) { fail(`state tag is not valid JSON: ${e.message}`); } }
-const inlined = /<script>(?:"use strict";)?(?:var minim=|\(\(\)=>\{)/.test(html);
+const inlined = /<script>(?:\/\*![^*]*\*\/\s*)?(?:"use strict";)?(?:var minim=|\(\(\)=>\{)/.test(html);
 if (!inlined) fail('minim is not inlined (run scripts/inline.mjs; the slot is <script><!--minim--></script>)');
 else {
-  const bodyEnd = html.lastIndexOf('</body>'), pos = html.search(/<script>(?:"use strict";)?(?:var minim=|\(\(\)=>\{)/);
+  const bodyEnd = html.lastIndexOf('</body>'), pos = html.search(/<script>(?:\/\*![^*]*\*\/\s*)?(?:"use strict";)?(?:var minim=|\(\(\)=>\{)/);
   const inHead = pos < html.search(/<body\b/i);
   if (inHead) notes.push('minim is inlined in <head>; at the end of <body> it binds before first paint');
   if (bodyEnd !== -1 && pos > bodyEnd) fail('minim script is after </body>');
@@ -105,7 +105,8 @@ if (has(/<style data-sscss>/)) {
   try {
     const fresh = execFileSync('node', [gen, file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     const current = (html.match(/<style data-sscss>([^<]*)<\/style>/) || [])[1] || '';
-    if (fresh !== current) fail(`<style data-sscss> is stale — run node scripts/sscss.mjs ${path.basename(file)} --write after editing classes`);
+    const bare = (css) => css.replace(/^\/\*![^*]*\*\//, '');   // without the comment that says where it came from
+    if (bare(fresh) !== bare(current)) fail(`<style data-sscss> is stale — run node scripts/sscss.mjs ${path.basename(file)} --write after editing classes`);
   } catch (e) { notes.push(`could not verify the sscss block (${e.message.split('\n')[0]})`); }
   const own = new Set([...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<style(?![^>]*data-sscss)[^>]*>([\s\S]*?)<\/style>/g)].flatMap((m) => [...m[1].matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((x) => x[1])));
   const rules = new Set([...((html.match(/<style data-sscss>([^<]*)<\/style>/) || [])[1] || '').matchAll(/\.((?:\\.|[\w-])+)[{:>]/g)].map((m) => m[1].replace(/\\(.)/g, '$1')));

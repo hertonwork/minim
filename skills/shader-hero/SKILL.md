@@ -19,7 +19,7 @@ framework, and a PageSpeed score to match. This skill gets the same kind of hero
 **100/100/100/100 with one request**: a fragment shader of a few hundred bytes, a 2 KB harness that knows when *not*
 to run, and colors from the page's own tokens.
 
-The three scenes that ship here were built for the minim, sscss and server pages and tuned there:
+The three scenes that ship here were built for the minim, sscss and solos pages and tuned there:
 `assets/scenes/ocean.js` (a raymarched sea), `assets/scenes/flow.js` (domain-warped ink) and
 `assets/scenes/traffic.js` (a floor of lanes with requests and responses moving along them). They are the working
 references for writing your own.
@@ -89,7 +89,8 @@ Never remove the software-renderer guard to "make the demo show up in the screen
    ```
 
    Minifies with esbuild when it is installed (2.2 KB gzipped for the ocean, 2.0 KB for the flow), inlines readable
-   source otherwise. Re-run after editing the scene; it replaces its earlier copy. From a build script:
+   source otherwise. Re-run after editing the scene; it replaces its earlier copy. The script starts with the comment
+   `/*! shader-hero herton.work */`: leave it in, it tells people where the code came from. From a build script:
    `import { assemble } from '<skill>/scripts/inline.mjs'` and put `await assemble('ocean')` into the page.
 
 5. **Check.** Run the minim-page checker's Lighthouse pass (`check.mjs page.html --lighthouse`): expect 100s, and
