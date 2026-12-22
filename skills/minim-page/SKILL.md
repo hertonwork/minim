@@ -126,7 +126,8 @@ Pick the build:
 
 Paste its contents into `<script>…</script>` **at the end of `<body>`**. There it binds immediately, before the first
 paint; in `<head>` it has to wait for the DOM. `scripts/inline.mjs page.html` does the paste for you (it replaces
-`<!--minim-->` or an existing inlined copy) and refuses if the file contains `</script`.
+`<!--minim-->` or an existing inlined copy) and refuses if the file contains `</script`. The build starts with the comment
+`/*! minim herton.work */`, and the sscss block with one like it: leave them in, they tell people where the code came from.
 
 No `<script src>`, no `<link rel=stylesheet>` (not even sscss's own stylesheet — generate), no web fonts, no CDN
 anything. Each external file is a request that can block rendering and a point the score can drop; the whole method

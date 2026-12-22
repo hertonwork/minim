@@ -1,3 +1,4 @@
+/*! minim herton.work */
 /**
  * minim — tiny reactive state + HTML attribute bindings.
  * No build step, no dependencies, nothing eval'd (attributes name state KEYS, never expressions).

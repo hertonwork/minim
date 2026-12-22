@@ -84,6 +84,9 @@ npm install @labs_kai/minim
 import { reactive, effect, bind } from '@labs_kai/minim';
 ```
 
+Every build starts with one short comment, `/*! minim herton.work */`, so people who read a page's source can find where
+it came from. Please leave it in.
+
 ## Reference
 
 ### State is JSON in the page

@@ -11,6 +11,9 @@ import path from 'node:path';
 
 const dir = path.dirname(new URL(import.meta.url).pathname);
 
+/** Goes first in the script, so people who read the page's source can find where it came from. */
+export const note = '/*! shader-hero herton.work */';
+
 /** The harness with `scene` (a name from assets/scenes, or a path) inserted, minified when esbuild is around. */
 export async function assemble(scene) {
   const scenePath = /[\\/.]/.test(scene) ? path.resolve(scene) : path.join(dir, '..', 'assets', 'scenes', scene + '.js');
@@ -19,7 +22,7 @@ export async function assemble(scene) {
   let js = harness.replace('/*SCENE*/null', () => src.replace(/^\s*\/\/.*\n/gm, '').trim().replace(/;?\s*$/, ''));
   try { const { transform } = await import('esbuild'); js = (await transform(js, { minify: true, target: 'es2022' })).code.trim(); } catch { /* readable source is fine */ }
   if (js.includes('</script')) throw new Error('the assembled script contains "</script" and cannot be inlined');
-  return js;
+  return `${note}\n${js}`;
 }
 
 async function main(args) {
@@ -29,7 +32,7 @@ async function main(args) {
   const js = await assemble(sceneArg);
   if (!file) { process.stdout.write(js + '\n'); return; }
   let html = await readFile(file, 'utf8');
-  const slot = /<script>(?=<!--shader-->|const init=\(\)=>\{|\/\/ shader-hero)[\s\S]*?<\/script>/;
+  const slot = /<script>(?=<!--shader-->|\/\*! shader-hero|const init=\(\)=>\{|\/\/ shader-hero)[\s\S]*?<\/script>/;
   if (!slot.test(html)) { console.error('no <script><!--shader--></script> slot (or earlier inlined shader) found; add the slot at the end of <body>'); process.exit(1); }
   html = html.replace(slot, () => `<script>${js}</script>`);
   await writeFile(file, html);

@@ -55,6 +55,9 @@ export const darkTokens = {
 };
 const vars = (t) => Object.entries(t).map(([k, v]) => `--${k}:${v}`).join(';');
 
+/** Goes first in the stylesheet a page gets, so people who read the page's source can find where it came from. */
+export const note = '/*! sscss herton.work */';
+
 /** Reset + tokens + automatic dark mode. The only CSS a page always carries. */
 export const core =
   `*,::before,::after{box-sizing:border-box;border:0 solid}` +
@@ -186,7 +189,7 @@ export function ruleFor(cls) {
   return { rule, variant: m && m[1] !== 'h' ? m[1] : null, global };
 }
 
-/** CSS for a set of class names: core + their rules, media queries grouped, globals (motion, [hidden]) once. */
+/** CSS for a set of class names: note + core + their rules, media queries grouped, globals (motion, [hidden]) once. */
 export function cssFor(classes, { withCore = true } = {}) {
   const base = [], media = { m: [], l: [] }, unknown = [], globals = new Set();
   for (const c of [...new Set(classes)].sort()) {
@@ -195,7 +198,7 @@ export function cssFor(classes, { withCore = true } = {}) {
     if (r.rule) (r.variant ? media[r.variant] : base).push(r.rule);
     r.global.forEach((g) => globals.add(g));
   }
-  let css = (withCore ? core : '') + base.join('');
+  let css = (withCore ? note + core : '') + base.join('');
   for (const v of ['m', 'l']) if (media[v].length) css += variants[v].wrap(media[v].join(''));
   return { css: css + [...globals].join(''), unknown };
 }

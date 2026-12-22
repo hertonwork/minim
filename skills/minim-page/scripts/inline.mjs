@@ -12,7 +12,7 @@ const js = (await readFile(path.join(dir, '..', 'assets', build), 'utf8')).trim(
 if (js.includes('</script')) throw new Error(`${build} contains "</script" and cannot be inlined`);
 
 let html = await readFile(file, 'utf8');
-const marker = /<script>(?=<!--minim-->|"use strict";|\/\* ?[Mm]inim|var minim=|\(\(\)=>\{)[\s\S]*?<\/script>/;   // the slot, or an earlier inlined copy
+const marker = /<script>(?=<!--minim-->|"use strict";|\/\*!? ?[Mm]inim|var minim=|\(\(\)=>\{)[\s\S]*?<\/script>/;   // the slot, or an earlier inlined copy
 if (!marker.test(html)) {
   console.error('no <script><!--minim--></script> slot (or earlier inlined minim) found; add the slot at the end of <body>');
   process.exit(1);

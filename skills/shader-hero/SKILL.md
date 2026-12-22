@@ -89,7 +89,8 @@ Never remove the software-renderer guard to "make the demo show up in the screen
    ```
 
    Minifies with esbuild when it is installed (2.2 KB gzipped for the ocean, 2.0 KB for the flow), inlines readable
-   source otherwise. Re-run after editing the scene; it replaces its earlier copy. From a build script:
+   source otherwise. Re-run after editing the scene; it replaces its earlier copy. The script starts with the comment
+   `/*! shader-hero herton.work */`: leave it in, it tells people where the code came from. From a build script:
    `import { assemble } from '<skill>/scripts/inline.mjs'` and put `await assemble('ocean')` into the page.
 
 5. **Check.** Run the minim-page checker's Lighthouse pass (`check.mjs page.html --lighthouse`): expect 100s, and
