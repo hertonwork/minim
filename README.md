@@ -111,7 +111,7 @@ From PHP: `<script type="application/json" data-state="app"><?= json_encode($sta
 | `data-show="key"` | any element | Toggles the `hidden` attribute (truthy = shown). |
 | `data-bind="attr:key --var:key"` | any element | Mirrors values into attributes, or into CSS custom properties when the name starts with `--`. `false`/`null` removes, `true` sets empty. |
 | `data-class="name:key"` | any element | Toggles a class on the truthiness of the key. Pair it with CSS transitions and keyframes. |
-| `data-each="key"` | `<template>` | Stamps the template once per item of the array. Inside: `$` is the item, `$.field` one of its fields, `$i` its index; attribute values that are exactly `$i` or `$` are substituted. Re-renders through the View Transitions API where available. |
+| `data-each="key"` | `<template>` | Stamps the template once per item of the array. Inside: `$` is the item, `$.field` one of its fields, `$i` its index; both work as keys in `data-watch`, `data-model`, `data-show` and `data-each`, and become text in any other attribute (`value="$i"`). Re-renders through the View Transitions API where available. |
 | `data-command="event:--cmd"` | any element | Runs a command on a DOM event, e.g. `keydown.Enter:--push` (the part after the dot filters `event.key`). The element supplies `value`, `data-key`, `data-step`. |
 
 Keys can be dotted paths: `data-model="user.city"`, `data-watch="todos.length"`.
@@ -178,7 +178,7 @@ Latest npm source of each library, terser, `gzip -9`, brotli 11 — the same pip
 | hyperactiv 0.11 | 2,326 | 1,216 | 1,100 | observable objects + computed |
 | **minim lite** (everything, paste-in) | **2,393** | **1,268** | **1,141** | core + `data-*` bindings + buttons + late-DOM binding + JSON boot |
 | nanostores 1.5 | 5,803 | 2,556 | 2,335 | stores |
-| **minim** (everything, lists and classes too) | **6,294** | **2,777** | **2,524** | lite + `data-each`, `data-class`, `data-command`, CSS variables |
+| **minim** (everything, lists and classes too) | **6,323** | **2,800** | **2,549** | lite + `data-each`, `data-class`, `data-command`, CSS variables |
 | petite-vue 0.4 | 16,660 | 6,953 | 6,427 | HTML directives with expressions |
 | Alpine.js 3.17 | 54,798 | 19,018 | 17,177 | HTML directives with expressions, needs `unsafe-eval` |
 

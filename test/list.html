@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>minim: lists of plain values</title></head>
+<body>
+<script type="application/json" data-state="app">{ "fruit": ["fig", "", "count"], "rows": [[1, 2], [3]], "count": 7 }</script>
+<ol id="fruit">
+  <template data-each="fruit">
+    <li><i data-watch="$i"></i>:<b data-watch="$"></b><em data-show="$">!</em><input data-model="$" aria-label="Fruit"><button type="button" command="--remove" commandfor="fruit" data-key="fruit" value="$i" title="$">×</button></li>
+  </template>
+</ol>
+<table id="rows"><tbody>
+  <template data-each="rows"><tr><template data-each="$"><td data-watch="$"></td></template></tr></template>
+</tbody></table>
+<script src="/dist/minim.min.js"></script>
+</body>
+</html>

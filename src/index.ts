@@ -222,8 +222,10 @@ function bindElement(el: HTMLElement, state: object, signal: AbortSignal, sc?: S
         snapshot.forEach((item, i) => {
           const frag = el.content.cloneNode(true) as DocumentFragment;
           const scope: Scope = { $: item, $i: i, list: list as unknown[] };
-          frag.querySelectorAll('*').forEach(e => {                 // literal $ / $i in attributes (e.g. value="$i")
-            for (const a of e.attributes) if (a.value === '$i') a.value = String(i); else if (a.value === '$') a.value = String(item);
+          frag.querySelectorAll('*').forEach(e => {                 // $ / $i: a key in minim's own attributes, text in any other (value="$i")
+            for (const a of e.attributes) if (!SELECTOR.includes(`[${a.name}]`)) {
+              if (a.value === '$i') a.value = String(i); else if (a.value === '$') a.value = String(item);
+            }
           });
           frag.querySelectorAll(SELECTOR).forEach(e => bindElement(e as HTMLElement, state, items!.signal, scope));
           for (const n of frag.childNodes) if (n instanceof HTMLElement) n.style.viewTransitionName = `minim-${id}-${i}`;
