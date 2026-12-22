@@ -19,7 +19,7 @@ framework, and a PageSpeed score to match. This skill gets the same kind of hero
 **100/100/100/100 with one request**: a fragment shader of a few hundred bytes, a 2 KB harness that knows when *not*
 to run, and colors from the page's own tokens.
 
-The three scenes that ship here were built for the minim, sscss and server pages and tuned there:
+The three scenes that ship here were built for the minim, sscss and solos pages and tuned there:
 `assets/scenes/ocean.js` (a raymarched sea), `assets/scenes/flow.js` (domain-warped ink) and
 `assets/scenes/traffic.js` (a floor of lanes with requests and responses moving along them). They are the working
 references for writing your own.
