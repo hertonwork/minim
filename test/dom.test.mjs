@@ -1,6 +1,7 @@
-// Drives minim in headless Chromium: npm run test:browser (needs playwright). First the library, on test/library.html and
-// test/radio.html, then the site, index.html, the way a visitor uses it.
-import { chromium } from 'playwright';
+// Drives minim in a browser: npm run test:browser (needs playwright). First the library, on test/library.html and
+// test/radio.html, then the site, index.html, the way a visitor uses it. Chromium by default; BROWSER=firefox or
+// BROWSER=webkit, Safari's engine, runs the same checks there.
+import * as playwright from 'playwright';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -19,7 +20,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const port = server.address().port;
 
-const browser = await chromium.launch();
+const browser = await playwright[process.env.BROWSER || 'chromium'].launch();
 const page = await browser.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));

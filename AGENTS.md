@@ -25,7 +25,7 @@ minim is a tiny reactive library for server-rendered HTML. Two builds, one page,
 ```sh
 npm install
 npm test               # tsc + esbuild → dist/, lite outputs, index.html, skill assets; then the core and page tests
-npm run test:browser   # Playwright checks on the library and on index.html (npm i -D playwright first)
+npm run test:browser   # Playwright checks on the library and on index.html (npm i -D playwright first); BROWSER=firefox or webkit runs them there
 npm run test:lite      # the lite build's core tests; npm run test:lite:browser for its page
 npm run check:page     # the skill's preflight checker on the built site
 npm run size           # current lite size (min / gzip / brotli)
