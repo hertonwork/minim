@@ -11,26 +11,24 @@ const panels = [
     note: 'state + effects, min+gzip',
     rows: [
       ['minim core', 516, true],
-      ['usignal', 882],
-      ['VanJS', 1153],
-      ['hyperactiv', 1220],
-      ['nanostores', 2339],
+      ['usignal', 908],
+      ['VanJS', 1125],
+      ['hyperactiv', 1216],
+      ['nanostores', 2556],
     ],
   },
   {
     title: 'HTML-first, no JavaScript on the page',
     note: 'bind data-* attributes, min+gzip',
     rows: [
-      ['minim lite (everything)', 1260, true],
-      ['petite-vue', 7080],
-      ['Alpine.js', 19911],
+      ['minim lite (everything)', 1268, true],
+      ['petite-vue', 6953],
+      ['Alpine.js', 19018],
     ],
   },
 ];
 
 const themes = {
-  // 'inline' uses the page's CSS variables, so the SVG can be inlined once and follow light/dark automatically
-  inline: { bg: 'transparent', text: 'var(--ink)', muted: 'var(--mut)', bar: 'var(--sf2)', accent: 'var(--acc)', accentText: 'var(--bg)', grid: 'var(--sf2)' },
   light: { bg: 'transparent', text: '#1f2328', muted: '#59636e', bar: '#d0d7de', accent: '#1a7a37', accentText: '#ffffff', grid: '#d0d7de' },
   dark:  { bg: 'transparent', text: '#e6edf3', muted: '#9198a1', bar: '#3d444d', accent: '#3fb950', accentText: '#0d1117', grid: '#3d444d' },
 };
@@ -83,8 +81,7 @@ function wordmark(t) {
 }
 
 for (const [name, t] of Object.entries(themes)) {
-  const strip = (svg) => name === 'inline' ? svg.replace(/ width="\d+" height="\d+"/, '') : svg;   // page sizes inline SVGs with CSS
-  await writeFile(path.join(dir, `size-${name}.svg`), strip(chart(t)));
-  await writeFile(path.join(dir, `wordmark-${name}.svg`), strip(wordmark(t)));
+  await writeFile(path.join(dir, `size-${name}.svg`), chart(t));
+  await writeFile(path.join(dir, `wordmark-${name}.svg`), wordmark(t));
 }
 console.log('docs: wrote size-{light,dark}.svg and wordmark-{light,dark}.svg');

@@ -1,0 +1,7 @@
+{
+  "date": "Dec 22, 2026",
+  "others": [
+    { "name": "petite-vue", "version": "0.4.1", "bytes": 6953 },
+    { "name": "Alpine.js", "version": "3.17.6", "bytes": 19018 }
+  ]
+}

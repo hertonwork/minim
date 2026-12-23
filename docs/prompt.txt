@@ -1,0 +1,6 @@
+Set up minim's skill in this project: npx skills add hertonwork/minim --skill minim-page
+
+1. Read its SKILL.md and scripts first, and tell me what they do.
+2. Then ask me what page I need.
+3. Build it as one HTML file: the state in a JSON tag, minim's attributes for everything that changes, and no JavaScript unless there is no other way.
+4. Run the skill's check on it, and fix what it finds before you show me.

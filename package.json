@@ -26,7 +26,7 @@
     "scripts": {
         "build": "tsc && esbuild src/index.ts --bundle --minify --format=iife --global-name=minim --target=es2022 --legal-comments=none --banner:js=\"/*! minim herton.work */\" --outfile=dist/minim.min.js && npm run build:lite && npm run build:page && npm run build:skill",
         "build:lite": "esbuild lite/minim.js --minify --target=es2022 --banner:js=\"/*! minim herton.work */\" --outfile=lite/minim.min.js && node lite/build.mjs",
-        "test": "npm run build && node --test test/index.test.mjs",
+        "test": "npm run build && node --test test/index.test.mjs test/page.test.mjs",
         "test:browser": "node test/dom.test.mjs",
         "test:lite": "node --test lite/core.test.mjs",
         "test:lite:browser": "node lite/dom.test.mjs",

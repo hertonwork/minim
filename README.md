@@ -8,7 +8,7 @@
 <h3 align="center">The smallest HTML-first reactive library.</h3>
 
 <p align="center">
-  <b>0.5 KB</b> core &nbsp;·&nbsp; <b>1.2 KB</b> paste-in &nbsp;·&nbsp; <b>2.5 KB</b> with lists, classes and animation &nbsp;·&nbsp; zero JavaScript on the page &nbsp;·&nbsp; nothing <code>eval</code>'d
+  <b>0.5 KB</b> core &nbsp;·&nbsp; <b>1.2 KB</b> paste-in &nbsp;·&nbsp; <b>2.7 KB</b> with lists, classes and animation &nbsp;·&nbsp; zero JavaScript on the page &nbsp;·&nbsp; nothing <code>eval</code>'d
 </p>
 
 <p align="center">
@@ -20,22 +20,22 @@
 </p>
 
 <p align="center">
-  <a href="https://minim.herton.work/"><img src="docs/demo.gif" width="720" alt="The demo page: an input, buttons with command attributes and a todo list driving a live JSON state panel — with a WebGL ocean under the hero, at Lighthouse 100."></a>
-  <br><sub><a href="https://minim.herton.work/">minim.herton.work</a> — the page is the demo: one file, one request, 100/100/100/100 on PageSpeed.</sub>
+  <a href="https://minim.herton.work/"><img src="docs/demo.gif" width="720" alt="The site: a table drawn as a row of chairs. Typing a name seats a guest, ticking it puts a hat on the chair, and the tablecloth, the lights and the candles follow the controls. There is no script behind it."></a>
+  <br><sub><a href="https://minim.herton.work/">minim.herton.work</a>: a table for as many as you like, with no script behind it. One file, one request, 100 in every Lighthouse category.</sub>
 </p>
 
 ## Size matters
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/size-dark.svg">
-  <img src="docs/size-light.svg" width="880" alt="minim core: 516 B — usignal 882 B, VanJS 1,153 B, hyperactiv 1,220 B, nanostores 2,339 B. minim lite: 1,260 B — petite-vue 7,080 B, Alpine.js 19,911 B.">
+  <img src="docs/size-light.svg" width="880" alt="minim core: 516 B — usignal 908 B, VanJS 1,125 B, hyperactiv 1,216 B, nanostores 2,556 B. minim lite: 1,268 B — petite-vue 6,953 B, Alpine.js 19,018 B.">
 </picture>
 
 <sub>Same ruler for everyone: latest npm source, terser, <code>gzip -9</code>. Brotli numbers and the method are in <a href="#the-numbers">the table below</a>.</sub>
 
 > **For the look:** [sscss](https://github.com/hertonwork/sscss) — super small css — is minim's companion: 1–3 letter
 > utility classes, generated per page (≈1 KB), dark mode and the `an-*` motion utilities built for minim. The
-> [demo page](https://minim.herton.work/) uses both; together they are under 2 KB and make one request.
+> [site](https://minim.herton.work/) uses both, and [rotor](https://github.com/hertonwork/rotor) for its motion, in one request.
 
 ## Ten seconds
 
@@ -60,7 +60,7 @@ Open the console and type `app.count = 100` — the page follows.
 - **Buttons work without JavaScript.** `command="--inc"` / `--toggle` / `--set` / `--push` ride the HTML Invoker Commands API that every current browser ships.
 - **Late markup binds itself.** Fragments from `fetch`, htmx swaps or server partials are picked up automatically; removed elements release their bindings.
 - **Tiny because it's narrow.** Seven attributes, five commands, dotted paths. No expression language — state names keys, CSS does the animation, `<template>` does the lists. Reach for Alpine or Vue when you need expressions.
-- **It scores 100.** [The demo page](https://minim.herton.work/) ships as one HTML file with minim inlined: one request, Lighthouse 100/100/100/100 on mobile and desktop.
+- **It scores 100.** [The site](https://minim.herton.work/) ships as one HTML file with minim inlined: one request, Lighthouse 100/100/100/100 on mobile and desktop.
 
 A *minim* is the smallest unit of liquid measure. It's also a palindrome. Formerly published as JsUpdatr.
 
@@ -163,25 +163,26 @@ An effect that writes what it reads is stopped after 100 rounds with a `console.
 Types ship with the package (`dist/index.d.ts`).
 
 **Module build vs lite:** the paste-in lite has `data-model` / `data-watch` / `data-show` / `data-bind` and the four basic
-commands. The module build (2.5 KB) adds `data-class`, `data-each`, `data-command`, CSS-variable binds, `--remove`, tracking of
+commands. The module build (2.7 KB) adds `data-class`, `data-each`, `data-command`, CSS-variable binds, `--remove`, tracking of
 `Object.keys(state)` inside effects, a click fallback for browsers without `command` events, and `AbortController` teardown.
 
 ## The numbers
 
-Latest npm source of each library, terser, `gzip -9`, brotli 11 — the same pipeline for every row.
+Latest npm source of each library, terser, `gzip -9`, brotli 11 — the same pipeline for every row. Measured on Dec 22, 2026.
 
 | | minified | gzip | brotli | what's inside |
 |---|---|---|---|---|
 | **minim core** (`reactive` + `effect`) | **868** | **516** | **471** | deep reactive state + effects |
-| usignal | 1,900 | 882 | 797 | signals only |
-| VanJS core | 2,365 | 1,153 | 1,046 | state + `tags` DOM builder (UI is built in JS) |
-| hyperactiv | 2,328 | 1,220 | 1,104 | observable objects + computed |
-| **minim lite** (everything, paste-in) | **2,385** | **1,260** | **1,131** | core + `data-*` bindings + buttons + late-DOM binding + JSON boot |
-| nanostores | 5,247 | 2,339 | 2,126 | stores |
-| petite-vue 0.4 (`iife`) | 16,901 | 7,080 | 6,513 | HTML directives with expressions |
-| Alpine.js 3.17 (`cdn.min.js`) | 55,935 | 19,911 | 18,029 | HTML directives with expressions, needs `unsafe-eval` |
+| usignal 0.10 | 1,994 | 908 | 839 | signals only |
+| VanJS core 1.6 | 2,361 | 1,125 | 1,028 | state + `tags` DOM builder (UI is built in JS) |
+| hyperactiv 0.11 | 2,326 | 1,216 | 1,100 | observable objects + computed |
+| **minim lite** (everything, paste-in) | **2,393** | **1,268** | **1,141** | core + `data-*` bindings + buttons + late-DOM binding + JSON boot |
+| nanostores 1.5 | 5,803 | 2,556 | 2,335 | stores |
+| **minim** (everything, lists and classes too) | **6,294** | **2,777** | **2,524** | lite + `data-each`, `data-class`, `data-command`, CSS variables |
+| petite-vue 0.4 | 16,660 | 6,953 | 6,427 | HTML directives with expressions |
+| Alpine.js 3.17 | 54,798 | 19,018 | 17,177 | HTML directives with expressions, needs `unsafe-eval` |
 
-Regenerate the chart after editing the numbers: `node docs/size-chart.mjs`. Current lite size: `npm run size`.
+Regenerate the chart after editing the numbers: `node docs/size-chart.mjs`. The site has its own copy in `docs/weights.json`. Current lite size: `npm run size`.
 
 ## Migrating from JsUpdatr v2
 
@@ -198,7 +199,7 @@ Regenerate the chart after editing the numbers: `node docs/size-chart.mjs`. Curr
 `skills/minim-page/` is an agent skill (Claude Code, Cursor, Codex and friends) that builds one-file pages on minim
 scoring 100/100/100/100 on PageSpeed with zero external JavaScript or CSS: a starter page styled with
 [sscss](https://github.com/hertonwork/sscss) (its generator and cheat sheet are included), both minim builds to
-inline, an inliner, a preflight checker that maps to the Lighthouse audits, and the design rules that got the demo there.
+inline, an inliner, a preflight checker that maps to the Lighthouse audits, and the design rules that got the first site there.
 
 ```sh
 npx skills add hertonwork/minim        # installs skills/minim-page and skills/shader-hero
@@ -208,8 +209,8 @@ node skills/minim-page/scripts/check.mjs page.html --lighthouse
 With Laravel: [`examples/laravel/`](examples/laravel/) — state from the controller with `@json`, a Blade view, partials
 that bind themselves, posting the state back, and the CSP that stays strict.
 
-`skills/shader-hero/` is the second skill: the ocean under this page's hero as a 2 KB WebGL harness plus drop-in
-scenes (a raymarched ocean, a flow field of ink), inlined into a page that keeps its 100 — it starts after load,
+`skills/shader-hero/` is the second skill: a living background for a hero, as a 2 KB WebGL harness plus drop-in
+scenes (a raymarched ocean, a flow field of ink, lanes of traffic), inlined into a page that keeps its 100 — it starts after load,
 runs on real GPUs only, adapts its resolution, and takes its colors from the page's tokens.
 
 ## Development
@@ -217,13 +218,15 @@ runs on real GPUs only, adapts its resolution, and takes its colors from the pag
 ```sh
 npm install
 npm test               # builds dist/, lite/ and index.html (tsc + esbuild), regenerates lite/README.md, runs the node:test suite
-npm run test:browser   # headless-Chromium checks against index.html (needs `npm i -D playwright`)
+npm run test:browser   # headless-Chromium checks: the library, then the site (needs `npm i -D playwright`)
 npm run test:lite      # the lite build's tests
 npm run size           # current lite size
 ```
 
-The demo at [minim.herton.work](https://minim.herton.work) is built from `docs/index.template.html` with
-`dist/minim.min.js` and the size chart inlined (`npm run build:page`); edit the template, not `index.html`.
+The site at [minim.herton.work](https://minim.herton.work) is built from `docs/index.template.html`
+(`npm run build:page`); edit the template, not `index.html`. Its rail, footer and drawings are `docs/house.mjs`, which the
+sites of [sscss](https://sscss.herton.work), [rotor](https://github.com/hertonwork/rotor) and
+[solos](https://solos.herton.work) share.
 
 ## License
 
