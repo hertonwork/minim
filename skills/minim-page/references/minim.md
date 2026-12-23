@@ -55,7 +55,7 @@ Inside the template, keys may start with `$`:
 - `$` — the item itself (`data-watch="$"` for a list of strings; `data-model="$"` writes `list[i] = v`)
 - `$.field` — a field of an object item (`data-model="$.done"`, `data-class="done:$.done"`)
 - `$i` — the index
-- Attribute values that are exactly `$i` or `$` are substituted at render time: `<button command="--remove" data-key="todos" value="$i">`.
+- In any other attribute, a value that is exactly `$i` or `$` becomes text at render time: `<button command="--remove" data-key="todos" value="$i">`.
 
 The list effect reads the array's length and every index, so it re-renders on add, remove, or replacing an item;
 editing a field of an object item (`$.done`) updates only that item's bindings. For editable rows, use object items.

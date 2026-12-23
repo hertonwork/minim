@@ -110,6 +110,14 @@ check('radio values are coerced like --set', await page.evaluate(() => app.crew 
 await page.check('[name="zip"][value="02134"]'); await page.waitForTimeout(20);
 check('a radio value that would change as a number stays a string and stays checked', await page.evaluate(() => app.zip === '02134' && document.querySelector('[name="zip"][value="02134"]').checked));
 
+// data-each over plain values: `$` and `$i` are keys in minim's own attributes, and text in all the others
+await page.goto(`http://localhost:${port}/test/list.html`); await page.waitForTimeout(200);
+const fruit = () => page.evaluate(() => [...document.querySelectorAll('#fruit li')].map((li) => [li.querySelector('i').textContent, li.querySelector('b').textContent, li.querySelector('em').hidden ? 'hidden' : 'shown', li.querySelector('input').value, li.querySelector('button').value, li.querySelector('button').title].join(' ')).join(' | '));
+check('a list of strings shows its items, their index and nothing else', (await fruit()) === '0 fig shown fig 0 fig | 1  hidden  1  | 2 count shown count 2 count');
+check('a list inside a list', (await page.evaluate(() => [...document.querySelectorAll('#rows tr')].map((r) => [...r.querySelectorAll('td')].map((d) => d.textContent).join()).join(' | '))) === '1,2 | 3');
+await page.fill('#fruit li:nth-child(3) input', 'guava'); await page.waitForTimeout(400);
+check('data-model="$" writes the item, and never a key with its name', await page.evaluate(() => app.fruit[2] === 'guava' && app.count === 7 && document.querySelector('#fruit li:nth-child(3) b').textContent === 'guava'));
+
 // ---- the site: a table for as many as you like ----------------------------------------------------------------------
 const asked = [];
 page.on('request', (r) => asked.push(r.url()));

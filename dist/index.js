@@ -265,10 +265,12 @@ function bindElement(el, state, signal, sc) {
                     const scope = { $: item, $i: i, list: list };
                     frag.querySelectorAll('*').forEach(e => {
                         for (const a of e.attributes)
-                            if (a.value === '$i')
-                                a.value = String(i);
-                            else if (a.value === '$')
-                                a.value = String(item);
+                            if (!SELECTOR.includes(`[${a.name}]`)) {
+                                if (a.value === '$i')
+                                    a.value = String(i);
+                                else if (a.value === '$')
+                                    a.value = String(item);
+                            }
                     });
                     frag.querySelectorAll(SELECTOR).forEach(e => bindElement(e, state, items.signal, scope));
                     for (const n of frag.childNodes)
