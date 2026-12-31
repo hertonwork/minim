@@ -27,7 +27,7 @@ test('text can be read by day and by night', () => {
   for (const [when, c] of Object.entries(palette('minim')))
     for (const [ink, on] of [['key', 'wall'], ['ink', 'bg'], ['ink', 'sf'], ['mut', 'bg'], ['mut', 'sf']]) assert.ok(ratio(c[ink], c[on]) >= 4.5, `${when}: ${ink} on ${on} is ${ratio(c[ink], c[on]).toFixed(2)}`);
 });
-test('the rail leads to the other three, and minim is written in small letters', () => {
+test('the rail leads to the other four, and minim is written in small letters', () => {
   for (const p of projects) assert.equal(html.includes(`href="${p.url}"`), true, p.name);
   assert.doesNotMatch(words, /\bMinim\b/); assert.doesNotMatch(words, /—/);
 });

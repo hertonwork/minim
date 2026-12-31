@@ -11,7 +11,7 @@ minim is a tiny reactive library for server-rendered HTML. Two builds, one page,
 | `dist/` | built output of `src/` (`index.js`, `index.d.ts`, `minim.min.js`) | no — `npm run build` |
 | `lite/minim.min.js`, `lite/README.md`, `lite/example.html` | built from `lite/minim.js`, `lite/README.template.md`, `lite/example.template.html` | no — `npm run build` |
 | `docs/index.template.html` | the site. `docs/build-page.mjs` fills its `{{slots}}` and writes `index.html`: minim inlined, and only the [sscss](https://github.com/hertonwork/sscss) and [rotor](https://github.com/hertonwork/rotor) rules the page uses | yes (never `index.html` directly) |
-| `docs/house.mjs` | the rail, the footer, the four drawings and the colors. The same file in minim, sscss, rotor and solos: change it in one, copy it to the others | yes |
+| `docs/house.mjs` | the rail, the footer, the five drawings and the colors. The same file in minim, sscss, rotor, solos and radar: change it in one, copy it to the others | yes |
 | `docs/rotor.mjs` | rotor's generator, copied from `skills/rotor/scripts/rotor.mjs` in hertonwork/rotor | no |
 | `docs/weights.json`, `docs/prompt.txt` | the other libraries' sizes on the bill, and the prompt people copy | yes |
 | `docs/og.mjs` | renders `docs/og.png`, the picture a link to the site shows (Playwright) | yes |
