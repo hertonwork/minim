@@ -225,8 +225,8 @@ npm run size           # current lite size
 
 The site at [minim.herton.work](https://minim.herton.work) is built from `docs/index.template.html`
 (`npm run build:page`); edit the template, not `index.html`. Its rail, footer and drawings are `docs/house.mjs`, which the
-sites of [sscss](https://sscss.herton.work), [rotor](https://github.com/hertonwork/rotor) and
-[solos](https://solos.herton.work) share.
+sites of [sscss](https://sscss.herton.work), [rotor](https://github.com/hertonwork/rotor),
+[solos](https://solos.herton.work) and [radar](https://radar.herton.work) share.
 
 ## License
 

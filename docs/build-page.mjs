@@ -1,5 +1,5 @@
 // Builds index.html, the site, from docs/index.template.html. The template leaves {{slots}} open and this file fills them:
-//   the rail, the footer, the four drawings and the shared rules   docs/house.mjs, the same file in minim, sscss, rotor and solos
+//   the rail, the footer, the five drawings and the shared rules   docs/house.mjs, the same file in minim, sscss, rotor, solos and radar
 //   the CSS                                                        written by sscss (skills/minim-page/scripts/sscss.mjs) and rotor
 //                                                                  (docs/rotor.mjs), only the rules this page uses
 //   the napkin                                                     lite/minim.min.js, the paste-in build, printed whole
